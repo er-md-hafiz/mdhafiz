@@ -1,12 +1,55 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#08111f">
-  <meta name="color-scheme" content="dark light">
-  <title>Md Hafiz | Senior Android Developer &amp; Android Lead</title>
-  <meta name="description" content="Md Hafiz is a Senior Android Developer with 8.5+ years of experience in Kotlin, Java, Jetpack Compose, MVVM, Clean Architecture and Android Automotive OS. Explore his experience, projects and skills.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const system = window.matchMedia('(prefers-color-scheme: dark)');
+      const key = 'mdhafiz-theme-mode';
+      let selected = 'auto';
+
+      function apply(mode) {
+        selected = mode;
+        const dark = mode === 'night' || (mode === 'auto' && system.matches);
+        root.dataset.themeMode = mode;
+        root.dataset.theme = dark ? 'dark' : 'light';
+        document.querySelector('meta[name="theme-color"]').content = dark ? '#08111f' : '#f5f7fb';
+      }
+
+      try {
+        const saved = localStorage.getItem(key);
+        const previous = localStorage.getItem('mdhafiz-theme');
+        if (['auto', 'day', 'night'].includes(saved)) {
+          selected = saved;
+        } else if (previous === 'light' || previous === 'dark') {
+          selected = previous === 'dark' ? 'night' : 'day';
+          localStorage.setItem(key, selected);
+        }
+      } catch { /* Preferences can be disabled by the browser. */ }
+
+      apply(selected);
+      const followSystem = () => { if (selected === 'auto') apply('auto'); };
+      if (system.addEventListener) system.addEventListener('change', followSystem);
+      else system.addListener(followSystem);
+
+      document.addEventListener('change', event => {
+        if (!event.target.matches('input[name="theme-mode"]')) return;
+        const mode = event.target.value;
+        apply(mode);
+        try { localStorage.setItem(key, mode); } catch { /* Retain it for this visit. */ }
+      });
+      document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('theme-' + selected).checked = true;
+        document.documentElement.classList.add('settings-ready');
+      });
+    })();
+  </script>
+  <title data-i18n="md.hafiz.senior.android.developer.android.lead">Md Hafiz | Senior Android Developer &amp; Android Lead</title>
+  <meta name="description" content="Md Hafiz is a Senior Android Developer with 8.5+ years of experience in Kotlin, Java, Jetpack Compose, MVVM, Clean Architecture and Android Automotive OS. Explore his experience, projects and skills." data-i18n-content="md.hafiz.is.a.senior.android.developer">
   <meta name="keywords" content="Md Hafiz, Senior Android Developer, Android Lead, Kotlin Developer, Java, Jetpack Compose, MVVM, Clean Architecture, Android Automotive OS, Noida, India">
   <meta name="author" content="Md Hafiz">
 
@@ -17,13 +60,14 @@
   <meta property="og:description" content="Building reliable, scalable Android experiences with Kotlin, Jetpack Compose and Clean Architecture.">
 
   <meta property="og:site_name" content="Md Hafiz Portfolio">
-  <meta property="og:image" content="https://er-md-hafiz.github.io/mdhafiz/md-hafiz-social-card.jpg">
+  <meta property="og:image" content="https://er-md-hafiz.github.io/mdhafiz/md-hafiz-social-card.jpg?v=2">
+  <meta property="og:image:secure_url" content="https://er-md-hafiz.github.io/mdhafiz/md-hafiz-social-card.jpg?v=2">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="627">
   <meta property="og:image:alt" content="Md Hafiz, Senior Android Developer. Kotlin, Jetpack Compose and Android Automotive.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://er-md-hafiz.github.io/mdhafiz/md-hafiz-social-card.jpg">
+  <meta name="twitter:image" content="https://er-md-hafiz.github.io/mdhafiz/md-hafiz-social-card.jpg?v=2">
   <meta name="twitter:image:alt" content="Md Hafiz, Senior Android Developer. Kotlin, Jetpack Compose and Android Automotive.">
   <meta name="twitter:title" content="Md Hafiz | Senior Android Developer">
   <meta name="twitter:description" content="Senior Android Developer · Kotlin · Jetpack Compose · Android Automotive OS">
@@ -293,54 +337,192 @@
     .hero-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
     .hero-facts .fact{min-width:0;margin:0;padding-right:10px}
     @media(max-width:1000px){.hero-facts{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:15px}.hero-facts .fact:nth-child(even){border-right:0}}
-</style>
+
+    html[data-theme=light]{color-scheme:light;--subtle:#56657a;--accent:#076674;--hero:#edf7fc;--hero-text:#102639;--hero-muted:#3d5669}
+    html[data-theme=dark]{color-scheme:dark}
+    [data-theme=light] .hero h1 .gradient{background-image:linear-gradient(105deg,#08746c,#245cbc)}
+    [data-theme=light] .hero-role,[data-theme=light] .hero-copy strong{color:#173649}
+    [data-theme=light] :is(.hero,.contact) .eyebrow{color:#0d5765}
+    [data-theme=light] .hero .availability{color:#075e59;border-color:#9bcccb;background:#dff5ef}
+    [data-theme=light] :is(.hero,.contact) .btn-ghost{color:#173649;border-color:#9fb5c7;background:#f9fdff}
+    [data-theme=light] .hero-facts,[data-theme=light] .hero .fact{border-color:#c5d8e5}
+    [data-theme=light] .hero .fact strong{color:#123146}
+    [data-theme=light] .hero .fact span{color:#3d5669}
+    [data-theme=light] .contact{color:var(--hero-text)}
+    [data-theme=light] .contact-copy{color:var(--hero-muted)}
+    [data-theme=light] .contact-item{background:#f9fdff;border-color:#b6ccdd;color:#173649}
+    [data-theme=light] .contact-item i{color:#076674}
+    [data-theme=light] .social-links{border-color:#b6ccdd;color:#173649}
+    [data-theme=light] .social-links a:hover{color:var(--accent)}
+    .hero-content,.about-copy,.experience-card,.contact-layout>*{min-inline-size:0}
+    .hero-actions .btn,.layer,.settings-panel label{overflow-wrap:anywhere}
+    .availability-dot{flex:none}
+    .settings-ready :is(.topbar,.hero,.contact,.settings-trigger){transition:background-color .2s,color .2s,border-color .2s}
+    @media(prefers-reduced-motion:reduce){.settings-ready :is(.topbar,.hero,.contact,.settings-trigger){transition:none}}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    .settings-control{display:none}
+    .settings-ready .settings-control:not([hidden]){display:block;position:relative}
+    .settings-trigger{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 10px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font-size:.8rem;font-weight:800;cursor:pointer;list-style:none}
+    .settings-trigger::-webkit-details-marker{display:none}
+    .settings-trigger:hover,[open]>.settings-trigger{border-color:var(--accent);color:var(--accent)}
+    .settings-trigger bdi{max-width:8ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .settings-icon{display:inline-grid;place-items:center;position:relative;width:17px;height:17px;flex:none;font:400 18px/1 system-ui,sans-serif}
+    .settings-icon.monitor::before{content:"";width:15px;height:11px;border:1.5px solid currentColor;border-radius:2px;position:absolute;top:0}
+    .settings-icon.monitor::after{content:"";width:9px;height:4px;background:linear-gradient(currentColor,currentColor) center top/1px 3px no-repeat;border-bottom:1.5px solid currentColor;position:absolute;bottom:2px}
+    .settings-icon.globe::before{content:"";width:15px;height:15px;border:1.5px solid currentColor;border-radius:50%;background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat}
+    .settings-icon.globe::after{content:"";width:7px;height:15px;border:1px solid currentColor;border-radius:50%;position:absolute}
+    .settings-icon.sun::before{content:"☀"}
+    .settings-icon.moon::before{content:"☾"}
+    .theme-trigger .settings-icon,.theme-trigger .current-theme{display:none}
+    [data-theme-mode=auto] .current-theme[data-mode=auto],[data-theme-mode=day] .current-theme[data-mode=day],[data-theme-mode=night] .current-theme[data-mode=night]{display:inline}
+    [data-theme-mode=auto] .theme-trigger .monitor,[data-theme-mode=day] .theme-trigger .sun,[data-theme-mode=night] .theme-trigger .moon{display:inline-grid}
+    .settings-panel{position:absolute;inset-block-start:calc(100% + 9px);inset-inline-end:0;z-index:10;margin:0;padding:8px;min-inline-size:min(164px,calc(100vw - 24px));border:1px solid var(--border);border-radius:15px;background:var(--surface);color:var(--text);box-shadow:var(--card-shadow);text-align:start;overflow-wrap:anywhere}
+    .theme-panel label,.language-panel button{min-height:44px;display:flex;align-items:center;gap:8px;border-radius:9px;padding:6px 9px;cursor:pointer}
+    .theme-panel label:has(input:checked),.language-panel button[aria-current=true],.language-panel button:hover{background:var(--accent-soft);color:var(--accent)}
+    .theme-panel input{accent-color:var(--accent)}
+    .language-panel{width:min(325px,calc(100vw - 24px))}
+    .language-panel input{width:100%;min-height:44px;padding:0 10px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--text);font:inherit}
+    .language-panel ul{max-height:min(50vh,320px);overflow:auto;overscroll-behavior:contain;list-style:none;margin:8px 0 0;padding:3px}
+    .language-panel button{width:100%;justify-content:space-between;border:0;background:none;font:inherit;text-align:start}
+    .language-panel code{font-size:.75em;color:var(--muted)}
+    .language-panel p{margin:6px 10px;color:var(--muted)}
+    .language-status{position:fixed;inset-block-start:82px;inset-inline-end:16px;z-index:1200;max-width:min(360px,calc(100% - 32px));padding:10px 14px;background:var(--surface);color:var(--text);border:1px solid var(--accent);border-radius:10px;box-shadow:var(--card-shadow)}
+    .language-status:empty{padding:0;border:0;box-shadow:none}
+    .skip-link{left:auto;inset-inline-start:12px}
+    .nav-wrap{gap:15px}
+    .nav-actions{flex:none}
+    .nav-links a{white-space:nowrap}
+    .fact{border-right:0;border-inline-end:1px solid var(--border)}
+    .hero-facts .fact{padding-right:0;padding-inline-end:10px}
+    .experience-meta{text-align:end}
+    [dir=rtl] .hero h1{font-family:"Manrope",system-ui,sans-serif;text-align:right}
+    [dir=rtl] .timeline::before{left:auto;right:182px}
+    [dir=rtl] .experience-card::before{left:auto;right:-43px}
+    [dir=rtl] .experience-card li{padding-left:0;padding-inline-start:19px}
+    [dir=rtl] .experience-card li::before{left:auto;right:0;content:"↲"}
+    [dir=rtl] .back-top{right:auto;inset-inline-end:20px}
+    .contact-item bdi{overflow-wrap:anywhere}
+    .hero-role,.section-head h2,.project h3,.opportunity h2{overflow-wrap:anywhere}
+    @media(max-width:1120px){
+      .topbar{height:68px}
+      .nav-links{position:absolute;inset-inline:0;top:68px;display:none;flex-direction:column;align-items:stretch;gap:0;max-height:calc(100dvh - 68px);overflow:auto;padding:10px 17px 18px;background:var(--surface);border-bottom:1px solid var(--border);box-shadow:var(--card-shadow)}
+      .nav-links.open{display:flex}
+      .nav-links li a{display:block;padding:12px 8px;white-space:normal}
+      .menu-btn{display:grid}
+    }
+    html:not([lang=en]) body{overflow-wrap:anywhere}
+    html:not([lang=en]) .topbar .nav-links{gap:12px}
+    @media(min-width:1121px){html:not([lang=en]) .nav-links{flex-wrap:wrap;justify-content:center;row-gap:0}.nav-links a{display:block}}
+    @media(max-width:1000px){.hero-facts .fact:nth-child(even){border-inline-end:0}}
+    @media(max-width:760px){
+      .settings-panel{position:fixed;inset-block-start:74px;inset-inline-end:12px}
+      .nav-wrap{gap:8px}
+      .nav-actions{gap:5px}
+      .experience{padding-left:0;padding-inline-start:27px}
+      .experience-meta{text-align:start}
+      [dir=rtl] .timeline::before{left:auto;right:6px}
+      [dir=rtl] .experience-card::before{right:-27px}
+    }
+    @media(max-width:355px){.brand{gap:5px}.settings-trigger bdi{max-width:4ch}.settings-trigger{padding-inline:7px}}
+    html[lang]:is([lang=ar],[lang=fa],[lang=ur],[lang=he]){--font:"Noto Sans Arabic","Noto Sans Hebrew","Noto Nastaliq Urdu","Segoe UI",Tahoma,system-ui,sans-serif;--mono:var(--font)}
+    html[lang=ur]{--font:"Noto Nastaliq Urdu","Noto Sans Arabic","Urdu Typesetting","Segoe UI",Tahoma,sans-serif}
+    html:is([lang=hi],[lang=ne],[lang=sa]){--font:"Noto Sans Devanagari","Nirmala UI",Mangal,sans-serif;--mono:var(--font)}
+    html:is([lang=bn],[lang=as]){--font:"Noto Sans Bengali","Nirmala UI","Vrinda",sans-serif;--mono:var(--font)}
+    html[lang=pa]{--font:"Noto Sans Gurmukhi","Nirmala UI",Raavi,sans-serif;--mono:var(--font)}
+    html[lang=gu]{--font:"Noto Sans Gujarati","Nirmala UI",Shruti,sans-serif;--mono:var(--font)}
+    html[lang=or]{--font:"Noto Sans Oriya","Nirmala UI",Kalinga,sans-serif;--mono:var(--font)}
+    html[lang=ta]{--font:"Noto Sans Tamil","Nirmala UI",Latha,sans-serif;--mono:var(--font)}
+    html[lang=te]{--font:"Noto Sans Telugu","Nirmala UI",Gautami,sans-serif;--mono:var(--font)}
+    html[lang=kn]{--font:"Noto Sans Kannada","Nirmala UI",Tunga,sans-serif;--mono:var(--font)}
+    html[lang=ml]{--font:"Noto Sans Malayalam","Nirmala UI",Kartika,sans-serif;--mono:var(--font)}
+    html[lang=mr]{--font:"Noto Sans Devanagari","Nirmala UI",Mangal,sans-serif;--mono:var(--font)}
+    html[lang=zh-CN]{--font:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;--mono:var(--font)}
+    html[lang=zh-TW]{--font:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;--mono:var(--font)}
+    html[lang=ja]{--font:"Noto Sans JP","Yu Gothic",Meiryo,sans-serif;--mono:var(--font)}
+    html[lang=ko]{--font:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;--mono:var(--font)}
+    html[lang=th]{--font:"Noto Sans Thai","Leelawadee UI",Tahoma,sans-serif;--mono:var(--font)}
+    html[lang=km]{--font:"Noto Sans Khmer","Khmer UI","Leelawadee UI",sans-serif;--mono:var(--font)}
+    html[lang=my]{--font:"Noto Sans Myanmar","Myanmar Text",sans-serif;--mono:var(--font)}
+    html[lang=am]{--font:"Noto Sans Ethiopic","Nyala",sans-serif;--mono:var(--font)}
+    html[lang=ka]{--font:"Noto Sans Georgian","Sylfaen",sans-serif;--mono:var(--font)}
+    html:is([lang=ur],[lang=ar],[lang=fa],[lang=he],[lang=hi],[lang=ne],[lang=sa],[lang=bn],[lang=as],[lang=pa],[lang=gu],[lang=or],[lang=ta],[lang=te],[lang=kn],[lang=ml],[lang=mr],[lang=zh-CN],[lang=zh-TW],[lang=ja],[lang=ko],[lang=th],[lang=km],[lang=my],[lang=am],[lang=ka]) :is(h1,h2,h3,.role,.project-type,.section-kicker,.eyebrow){letter-spacing:normal;line-height:1.35}
+  </style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="skip.to.content">Skip to content</a>
   <header class="topbar" id="top">
     <div class="container nav-wrap">
-      <a class="brand" href="#home" aria-label="Md Hafiz home"><span class="brand-mark">MH</span><span>Md<span>.</span>Hafiz</span></a>
-      <nav aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Md Hafiz home" data-i18n-aria-label="md.hafiz.home"><span class="brand-mark">MH</span><span dir="ltr">Md<span>.</span>Hafiz</span></a>
+      <nav aria-label="Main navigation" data-i18n-aria-label="main.navigation">
         <ul class="nav-links" id="navLinks">
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#recognition">Recognition</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#projects" data-i18n="projects">Projects</a></li>
+          <li><a href="#about" data-i18n="about">About</a></li>
+          <li><a href="#skills" data-i18n="skills">Skills</a></li>
+          <li><a href="#experience" data-i18n="experience">Experience</a></li>
+          <li><a href="#recognition" data-i18n="recognition">Recognition</a></li>
+          <li><a href="#contact" data-i18n="contact">Contact</a></li>
         </ul>
       </nav>
       <div class="nav-actions">
-        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to light theme" title="Toggle theme"><i class="fa-solid fa-sun" id="themeIcon" aria-hidden="true"></i></button>
-        <button class="menu-btn" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+        <details class="settings-control" id="theme-control">
+          <summary class="settings-trigger theme-trigger">
+            <i class="settings-icon monitor" aria-hidden="true"></i>
+            <i class="settings-icon sun" aria-hidden="true"></i>
+            <i class="settings-icon moon" aria-hidden="true"></i>
+            <span class="sr-only" data-i18n="theme">Theme</span>
+            <span class="sr-only current-theme" data-mode="auto" data-i18n="auto">Auto</span>
+            <span class="sr-only current-theme" data-mode="day" data-i18n="day">Day</span>
+            <span class="sr-only current-theme" data-mode="night" data-i18n="night">Night</span>
+          </summary>
+          <fieldset class="settings-panel theme-panel">
+            <legend class="sr-only" data-i18n="theme">Theme</legend>
+            <label><input type="radio" name="theme-mode" id="theme-auto" value="auto" checked> <i class="settings-icon monitor" aria-hidden="true"></i> <span data-i18n="auto">Auto</span></label>
+            <label><input type="radio" name="theme-mode" id="theme-day" value="day"> <i class="settings-icon sun" aria-hidden="true"></i> <span data-i18n="day">Day</span></label>
+            <label><input type="radio" name="theme-mode" id="theme-night" value="night"> <i class="settings-icon moon" aria-hidden="true"></i> <span data-i18n="night">Night</span></label>
+          </fieldset>
+        </details>
+        <details class="settings-control" id="language-control" hidden>
+          <summary class="settings-trigger" aria-label="Language" data-i18n-aria-label="language">
+            <i class="settings-icon globe" aria-hidden="true"></i>
+            <bdi id="selected-language" lang="en">English</bdi>
+          </summary>
+          <div class="settings-panel language-panel">
+            <label for="language-search" class="sr-only" data-i18n="search.languages">Search languages</label>
+            <input type="search" id="language-search" placeholder="Search languages" autocomplete="off" data-i18n-placeholder="search.languages">
+            <ul id="language-list" aria-label="Languages" data-i18n-aria-label="languages"></ul>
+            <p id="language-no-results" hidden data-i18n="no.languages.found">No languages found.</p>
+          </div>
+        </details>
+        <button class="menu-btn" id="menuToggle" type="button" aria-label="Navigation menu" aria-expanded="false" aria-controls="navLinks" data-i18n-aria-label="navigation.menu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
       </div>
     </div>
   </header>
+  <div id="language-status" class="language-status" role="status" aria-atomic="true"></div>
 
   <main id="main">
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="hero-grid" aria-hidden="true"></div>
       <div class="container hero-layout">
         <div class="hero-content">
-          <div class="availability"><span class="availability-dot"></span> Open to relevant Senior / Lead opportunities</div>
-          <span class="eyebrow">Android engineering</span>
-          <h1 id="hero-title">Md <span class="gradient">Hafiz</span></h1>
-          <p class="hero-role">Senior Android Developer <span aria-hidden="true">/</span> Android Lead</p>
-          <p class="hero-copy">I build Android apps with Kotlin, Java and Jetpack Compose. My work spans high-traffic news products, in-car media for Android Automotive and offline-first healthcare tools.</p>
+          <div class="availability"><span class="availability-dot"></span> <span data-i18n="open.to.relevant.senior.lead.opportunities">Open to relevant Senior / Lead opportunities</span></div>
+          <span class="eyebrow" data-i18n="android.engineering">Android engineering</span>
+          <h1 id="hero-title" dir="ltr">Md <span class="gradient">Hafiz</span></h1>
+          <p class="hero-role" data-i18n="senior.android.developer.android.lead">Senior Android Developer <span aria-hidden="true">/</span> Android Lead</p>
+          <p class="hero-copy" data-i18n="i.build.android.apps.with.kotlin.java">I build Android apps with Kotlin, Java and Jetpack Compose. My work spans high-traffic news products, in-car media for Android Automotive and offline-first healthcare tools.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#projects">Explore projects ↓</a><a class="btn btn-ghost" href="https://github.com/er-md-hafiz/mdhafiz/blob/main/Md_Hafiz_Resume.pdf">Open résumé · PDF</a>
-            <a class="btn btn-ghost" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fer-md-hafiz.github.io%2Fmdhafiz%2Fprofile.html" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> Share portfolio</a>
+            <a class="btn btn-primary" href="#projects"><span data-i18n="explore.projects">Explore projects</span> <span aria-hidden="true">↓</span></a><a class="btn btn-ghost" href="https://github.com/er-md-hafiz/mdhafiz/blob/main/Md_Hafiz_Resume.pdf" data-i18n="open.r.sum.pdf">Open résumé · PDF</a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fer-md-hafiz.github.io%2Fmdhafiz%2Fprofile.html" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> <span data-i18n="share.portfolio">Share portfolio</span></a>
           </div>
-          <div class="hero-facts" aria-label="Career highlights">
-            <div class="fact"><strong>8.5+</strong><span>Years of experience</span></div>
-            <div class="fact"><strong>1M+</strong><span>Google Play downloads</span></div>
-            <div class="fact"><strong>500K+</strong><span>Healthcare users reached</span></div>
-            <div class="fact"><strong>4</strong><span>Developers mentored</span></div>
+          <div class="hero-facts" aria-label="Career highlights" data-i18n-aria-label="career.highlights">
+            <div class="fact"><strong><bdi dir="ltr">8.5+</bdi></strong><span data-i18n="years.of.experience">Years of experience</span></div>
+            <div class="fact"><strong><bdi dir="ltr">1M+</bdi></strong><span data-i18n="google.play.downloads">Google Play downloads</span></div>
+            <div class="fact"><strong><bdi dir="ltr">500K+</bdi></strong><span data-i18n="healthcare.users.reached">Healthcare users reached</span></div>
+            <div class="fact"><strong><bdi dir="ltr">4</bdi></strong><span data-i18n="developers.mentored">Developers mentored</span></div>
           </div>
         </div>
         <figure class="hero-art">
-          <img src="img_md.jpg" width="3120" height="4160" alt="Portrait of Md Hafiz" fetchpriority="high">
-          <figcaption><strong>Senior Android Developer</strong><span>Noida, India</span></figcaption>
+          <img src="img_md.jpg" width="1254" height="1254" alt="Portrait of Md Hafiz" fetchpriority="high" data-i18n-alt="portrait.of.md.hafiz">
+          <figcaption><strong data-i18n="senior.android.developer">Senior Android Developer</strong><span data-i18n="noida.india">Noida, India</span></figcaption>
         </figure>
       </div>
     </section>
@@ -348,114 +530,114 @@
     <section class="section alt" id="projects" aria-labelledby="projects-title">
       <div class="container">
         <div class="section-head projects-heading">
-          <h2 id="projects-title">Android projects</h2>
-          <a class="text-link" href="https://www.linkedin.com/in/ermdhafiz/details/projects/">See projects on LinkedIn <span aria-hidden="true">↗</span></a>
+          <h2 id="projects-title" data-i18n="android.projects">Android projects</h2>
+          <a class="text-link" href="https://www.linkedin.com/in/ermdhafiz/details/projects/"><span data-i18n="see.projects.on.linkedin">See projects on LinkedIn</span> <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="project-filters" role="group" aria-label="Filter projects" hidden>
-          <button type="button" aria-controls="project-grid" aria-pressed="true" data-filter="all">All projects</button>
-          <button type="button" aria-controls="project-grid" aria-pressed="false" data-filter="News">News</button>
-          <button type="button" aria-controls="project-grid" aria-pressed="false" data-filter="Automotive">Automotive</button>
-          <button type="button" aria-controls="project-grid" aria-pressed="false" data-filter="Personal &amp; lifestyle">Personal &amp; lifestyle</button>
-          <button type="button" aria-controls="project-grid" aria-pressed="false" data-filter="Health &amp; community">Health &amp; community</button>
+        <div class="project-filters" role="group" aria-label="Filter projects" hidden data-i18n-aria-label="filter.projects">
+          <button type="button" aria-controls="project-grid" aria-pressed="true" data-filter="all" data-i18n="all.projects">All projects</button>
+          <button type="button" aria-controls="project-grid" aria-pressed="false" data-filter="News" data-i18n="news">News</button>
+          <button type="button" aria-controls="project-grid" aria-pressed="false" data-filter="Automotive" data-i18n="automotive">Automotive</button>
+          <button type="button" aria-controls="project-grid" aria-pressed="false" data-filter="Personal &amp; lifestyle" data-i18n="personal.lifestyle">Personal &amp; lifestyle</button>
+          <button type="button" aria-controls="project-grid" aria-pressed="false" data-filter="Health &amp; community" data-i18n="health.community">Health &amp; community</button>
         </div>
         <div class="projects-grid" id="project-grid">
           <article class="project featured-project" data-category="News">
-            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-newspaper"></i></span><span class="project-type">News</span></div>
+            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-newspaper"></i></span><span class="project-type" data-i18n="news">News</span></div>
             <h3>Loksatta (लोकसत्ता)</h3>
-            <p class="project-period">Jul 2021 – Present</p>
-            <p>Marathi news, live TV and subscriptions. Built offline news caching with Room and WorkManager, added picture-in-picture playback, and reduced app size using R8 and WebP.</p>
+            <p class="project-period" data-start="2021-07">Jul 2021 – Present</p>
+            <p data-i18n="marathi.news.live.tv.and.subscriptions.built">Marathi news, live TV and subscriptions. Built offline news caching with Room and WorkManager, added picture-in-picture playback, and reduced app size using R8 and WebP.</p>
             <div class="chips"><span class="chip">Jetpack Compose</span><span class="chip">Room</span><span class="chip">R8</span></div>
-            <div class="project-links"><a href="https://play.google.com/store/apps/details?id=com.loksatta.android" aria-label="Google Play for Loksatta (लोकसत्ता)">Google Play <span aria-hidden="true">↗</span></a></div>
+            <div class="project-links"><a href="https://play.google.com/store/apps/details?id=com.loksatta.android" aria-label="Google Play for Loksatta (लोकसत्ता)" data-i18n-aria-label="google.play.for.loksatta">Google Play <span aria-hidden="true">↗</span></a></div>
           </article>
           <article class="project featured-project" data-category="Automotive">
-            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-car-side"></i></span><span class="project-type">Automotive</span></div>
+            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-car-side"></i></span><span class="project-type" data-i18n="automotive">Automotive</span></div>
             <h3>Indian Express Car App</h3>
-            <p class="project-period">Jan 2025 – Present</p>
-            <p>In-car news podcasts and short videos for Android Automotive OS. Worked on podcast streaming, background playback, playback controls and layouts for infotainment displays.</p>
+            <p class="project-period" data-start="2025-01">Jan 2025 – Present</p>
+            <p data-i18n="in.car.news.podcasts.and.short.videos">In-car news podcasts and short videos for Android Automotive OS. Worked on podcast streaming, background playback, playback controls and layouts for infotainment displays.</p>
             <div class="chips"><span class="chip">Android Automotive OS</span><span class="chip">Media3</span><span class="chip">ExoPlayer</span></div>
-            <div class="project-links"><a href="https://indianexpress.com/" aria-label="The Indian Express for Indian Express Car App">The Indian Express <span aria-hidden="true">↗</span></a></div>
+            <div class="project-links"><a href="https://indianexpress.com/" aria-label="The Indian Express for Indian Express Car App" data-i18n-aria-label="the.indian.express.for.indian.express.car">The Indian Express <span aria-hidden="true">↗</span></a></div>
           </article>
           <article class="project featured-project" data-category="Personal &amp; lifestyle">
-            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-compass"></i></span><span class="project-type">Personal &amp; lifestyle</span></div>
+            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-compass"></i></span><span class="project-type" data-i18n="personal.lifestyle">Personal &amp; lifestyle</span></div>
             <h3>Islamic Unity</h3>
-            <p class="project-period">Aug 2025 – Present</p>
-            <p>A multilingual companion with location-based prayer times, Athan reminders, Qibla direction, a Hijri calendar and a Tasbih counter. Integrated prayer-time APIs and location fallbacks.</p>
+            <p class="project-period" data-start="2025-08">Aug 2025 – Present</p>
+            <p data-i18n="a.multilingual.companion.with.location.based.prayer">A multilingual companion with location-based prayer times, Athan reminders, Qibla direction, a Hijri calendar and a Tasbih counter. Integrated prayer-time APIs and location fallbacks.</p>
             <div class="chips"><span class="chip">Kotlin</span><span class="chip">MVVM</span><span class="chip">Hilt</span></div>
-            <div class="project-links"><a href="https://play.google.com/store/apps/details?id=com.islamicunity.android" aria-label="Google Play for Islamic Unity">Google Play <span aria-hidden="true">↗</span></a></div>
+            <div class="project-links"><a href="https://play.google.com/store/apps/details?id=com.islamicunity.android" aria-label="Google Play for Islamic Unity" data-i18n-aria-label="google.play.for.islamic.unity">Google Play <span aria-hidden="true">↗</span></a></div>
           </article>
           <article class="project" data-category="Personal &amp; lifestyle">
-            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-scissors"></i></span><span class="project-type">Personal &amp; lifestyle</span></div>
+            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-scissors"></i></span><span class="project-type" data-i18n="personal.lifestyle">Personal &amp; lifestyle</span></div>
             <h3>OSMO Modern Salon</h3>
-            <p class="project-period">Oct 2026 – Present</p>
-            <p>An Android app for discovering grooming, spa and skincare services, booking appointments, requesting home visits and exploring wedding packages.</p>
+            <p class="project-period" data-start="2026-10">Oct 2026 – Present</p>
+            <p data-i18n="an.android.app.for.discovering.grooming.spa">An Android app for discovering grooming, spa and skincare services, booking appointments, requesting home visits and exploring wedding packages.</p>
             <div class="chips"><span class="chip">Android</span><span class="chip">Kotlin</span></div>
-            <div class="project-links"><a href="https://play.google.com/store/apps/details?id=com.osmo.android" aria-label="Google Play for OSMO Modern Salon">Google Play <span aria-hidden="true">↗</span></a></div>
+            <div class="project-links"><a href="https://play.google.com/store/apps/details?id=com.osmo.android" aria-label="Google Play for OSMO Modern Salon" data-i18n-aria-label="google.play.for.osmo.modern.salon">Google Play <span aria-hidden="true">↗</span></a></div>
           </article>
           <article class="project" data-category="News">
-            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-newspaper"></i></span><span class="project-type">News</span></div>
+            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-newspaper"></i></span><span class="project-type" data-i18n="news">News</span></div>
             <h3>The Indian Express</h3>
-            <p class="project-period">Sep 2021 – Present</p>
-            <p>Worked on news feeds, subscriptions, deep links and notifications. Supported production releases and diagnosed crashes and ANRs with Firebase and engagement data.</p>
+            <p class="project-period" data-start="2021-09">Sep 2021 – Present</p>
+            <p data-i18n="worked.on.news.feeds.subscriptions.deep.links">Worked on news feeds, subscriptions, deep links and notifications. Supported production releases and diagnosed crashes and ANRs with Firebase and engagement data.</p>
             <div class="chips"><span class="chip">Kotlin</span><span class="chip">Firebase</span><span class="chip">MoEngage</span></div>
-            <div class="project-links"><a href="https://play.google.com/store/apps/details?id=com.indianexpress.android" aria-label="Google Play for The Indian Express">Google Play <span aria-hidden="true">↗</span></a></div>
+            <div class="project-links"><a href="https://play.google.com/store/apps/details?id=com.indianexpress.android" aria-label="Google Play for The Indian Express" data-i18n-aria-label="google.play.for.the.indian.express">Google Play <span aria-hidden="true">↗</span></a></div>
           </article>
           <article class="project" data-category="News">
-            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-language"></i></span><span class="project-type">News</span></div>
+            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-language"></i></span><span class="project-type" data-i18n="news">News</span></div>
             <h3>Indian Express Malayalam</h3>
-            <p class="project-period">Mar 2025 – Present</p>
-            <p>Developed Malayalam news feeds, article lists and navigation. Integrated REST APIs and analytics and supported testing, debugging and production releases.</p>
+            <p class="project-period" data-start="2025-03">Mar 2025 – Present</p>
+            <p data-i18n="developed.malayalam.news.feeds.article.lists.and">Developed Malayalam news feeds, article lists and navigation. Integrated REST APIs and analytics and supported testing, debugging and production releases.</p>
             <div class="chips"><span class="chip">Kotlin</span><span class="chip">Java</span><span class="chip">REST APIs</span></div>
-            <div class="project-links"><a href="https://play.google.com/store/apps/details?id=com.iemalayalam.android" aria-label="Google Play for Indian Express Malayalam">Google Play <span aria-hidden="true">↗</span></a></div>
+            <div class="project-links"><a href="https://play.google.com/store/apps/details?id=com.iemalayalam.android" aria-label="Google Play for Indian Express Malayalam" data-i18n-aria-label="google.play.for.indian.express.malayalam">Google Play <span aria-hidden="true">↗</span></a></div>
           </article>
           <article class="project" data-category="News">
-            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-language"></i></span><span class="project-type">News</span></div>
+            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-language"></i></span><span class="project-type" data-i18n="news">News</span></div>
             <h3>Indian Express Tamil</h3>
-            <p>Built Tamil news feeds, breaking updates, bookmarks and multimedia features. Worked on localized UI, REST APIs, push notifications and crash reporting.</p>
-            <div class="chips"><span class="chip">Kotlin</span><span class="chip">Retrofit</span><span class="chip">Data Binding</span></div>
-            <div class="project-links"><a href="https://play.google.com/store/apps/details?id=com.ietamil.android" aria-label="Google Play for Indian Express Tamil">Google Play <span aria-hidden="true">↗</span></a></div>
+            <p data-i18n="built.tamil.news.feeds.breaking.updates.bookmarks">Built Tamil news feeds, breaking updates, bookmarks and multimedia features. Worked on localized UI, REST APIs, push notifications and crash reporting.</p>
+            <div class="chips"><span class="chip">Kotlin</span><span class="chip">Retrofit</span><span class="chip" data-i18n="data.binding">Data Binding</span></div>
+            <div class="project-links"><a href="https://play.google.com/store/apps/details?id=com.ietamil.android" aria-label="Google Play for Indian Express Tamil" data-i18n-aria-label="google.play.for.indian.express.tamil">Google Play <span aria-hidden="true">↗</span></a></div>
           </article>
           <article class="project" data-category="News">
-            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-chart-line"></i></span><span class="project-type">News</span></div>
+            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-chart-line"></i></span><span class="project-type" data-i18n="news">News</span></div>
             <h3>Financial Express</h3>
-            <p>Developed business news features for browsing articles, bookmarking and notifications. Worked on API integration, playback, analytics and stability across Android devices.</p>
+            <p data-i18n="developed.business.news.features.for.browsing.articles">Developed business news features for browsing articles, bookmarking and notifications. Worked on API integration, playback, analytics and stability across Android devices.</p>
             <div class="chips"><span class="chip">Kotlin</span><span class="chip">MVVM</span><span class="chip">Crashlytics</span></div>
-            <div class="project-links"><a href="https://play.google.com/store/apps/details?id=com.financialexpress.android" aria-label="Google Play for Financial Express">Google Play <span aria-hidden="true">↗</span></a><a href="https://www.financialexpress.com/" aria-label="Website for Financial Express">Website <span aria-hidden="true">↗</span></a></div>
+            <div class="project-links"><a href="https://play.google.com/store/apps/details?id=com.financialexpress.android" aria-label="Google Play for Financial Express" data-i18n-aria-label="google.play.for.financial.express">Google Play <span aria-hidden="true">↗</span></a><a href="https://www.financialexpress.com/" aria-label="Website for Financial Express" data-i18n-aria-label="website.for.financial.express"><span data-i18n="website">Website</span> <span aria-hidden="true">↗</span></a></div>
           </article>
           <article class="project" data-category="News">
-            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-language"></i></span><span class="project-type">News</span></div>
+            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-language"></i></span><span class="project-type" data-i18n="news">News</span></div>
             <h3>Jansatta</h3>
-            <p class="project-period">Dec 2021 – Feb 2023</p>
-            <p>Developed Hindi news sections, article views, bookmarks and offline access. Integrated multimedia, push notifications and analytics.</p>
+            <p class="project-period" data-end="2023-02" data-start="2021-12">Dec 2021 – Feb 2023</p>
+            <p data-i18n="developed.hindi.news.sections.article.views.bookmarks">Developed Hindi news sections, article views, bookmarks and offline access. Integrated multimedia, push notifications and analytics.</p>
             <div class="chips"><span class="chip">Kotlin</span><span class="chip">Retrofit</span><span class="chip">Firebase</span></div>
-            <div class="project-links"><a href="https://www.jansatta.com/" aria-label="Website for Jansatta">Website <span aria-hidden="true">↗</span></a></div>
+            <div class="project-links"><a href="https://www.jansatta.com/" aria-label="Website for Jansatta" data-i18n-aria-label="website.for.jansatta"><span data-i18n="website">Website</span> <span aria-hidden="true">↗</span></a></div>
           </article>
           <article class="project" data-category="Health &amp; community">
-            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-kit-medical"></i></span><span class="project-type">Health &amp; community</span></div>
+            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-kit-medical"></i></span><span class="project-type" data-i18n="health.community">Health &amp; community</span></div>
             <h3>Vishwaas &amp; ASHA Toolkits</h3>
-            <p>Offline-first Android tools for healthcare field workers. Implemented workflows around local storage, dynamic forms and data sync in low-connectivity settings.</p>
-            <div class="chips"><span class="chip">Offline-first</span><span class="chip">Local storage</span><span class="chip">Data sync</span></div>
+            <p data-i18n="offline.first.android.tools.for.healthcare.field">Offline-first Android tools for healthcare field workers. Implemented workflows around local storage, dynamic forms and data sync in low-connectivity settings.</p>
+            <div class="chips"><span class="chip" data-i18n="offline.first">Offline-first</span><span class="chip" data-i18n="local.storage">Local storage</span><span class="chip" data-i18n="data.sync">Data sync</span></div>
           </article>
           <article class="project" data-category="Health &amp; community">
-            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-book-medical"></i></span><span class="project-type">Health &amp; community</span></div>
+            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-book-medical"></i></span><span class="project-type" data-i18n="health.community">Health &amp; community</span></div>
             <h3>TB &amp; Pneumonia StoryTeller</h3>
-            <p>Android apps for community health education. The pneumonia app uses interactive stories and before-and-after assessments. Supported UI, media integration, testing and releases.</p>
-            <div class="chips"><span class="chip">Android SDK</span><span class="chip">Multimedia</span><span class="chip">API integration</span></div>
-            <div class="project-links"><a href="https://play.google.com/store/apps/details?id=com.zmq.storyteller.tb" aria-label="TB on Google Play for TB &amp; Pneumonia StoryTeller">TB on Google Play <span aria-hidden="true">↗</span></a><a href="https://play.google.com/store/apps/details?id=com.zmq.storyteller.pneumonia" aria-label="Pneumonia on Google Play for TB &amp; Pneumonia StoryTeller">Pneumonia on Google Play <span aria-hidden="true">↗</span></a></div>
+            <p data-i18n="android.apps.for.community.health.education.the">Android apps for community health education. The pneumonia app uses interactive stories and before-and-after assessments. Supported UI, media integration, testing and releases.</p>
+            <div class="chips"><span class="chip">Android SDK</span><span class="chip" data-i18n="multimedia">Multimedia</span><span class="chip" data-i18n="api.integration">API integration</span></div>
+            <div class="project-links"><a href="https://play.google.com/store/apps/details?id=com.zmq.storyteller.tb" aria-label="TB on Google Play for TB &amp; Pneumonia StoryTeller" data-i18n-aria-label="tb.on.google.play.for.tb.pneumonia"><span data-i18n="tb.on.google.play">TB on Google Play</span> <span aria-hidden="true">↗</span></a><a href="https://play.google.com/store/apps/details?id=com.zmq.storyteller.pneumonia" aria-label="Pneumonia on Google Play for TB &amp; Pneumonia StoryTeller" data-i18n-aria-label="pneumonia.on.google.play.for.tb.pneumonia"><span data-i18n="pneumonia.on.google.play">Pneumonia on Google Play</span> <span aria-hidden="true">↗</span></a></div>
           </article>
           <article class="project" data-category="Health &amp; community">
-            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-headphones"></i></span><span class="project-type">Health &amp; community</span></div>
+            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-headphones"></i></span><span class="project-type" data-i18n="health.community">Health &amp; community</span></div>
             <h3>Your Story Teller</h3>
-            <p>Illustrated stories and multilingual audio from grassroots communities. Worked on streaming, offline playback, discovery and notifications.</p>
+            <p data-i18n="illustrated.stories.and.multilingual.audio.from.grassroots">Illustrated stories and multilingual audio from grassroots communities. Worked on streaming, offline playback, discovery and notifications.</p>
             <div class="chips"><span class="chip">Java</span><span class="chip">ExoPlayer</span><span class="chip">FCM</span></div>
-            <div class="project-links"><a href="https://play.google.com/store/apps/details?id=com.yourStoryTeller.Zmq" aria-label="Google Play for Your Story Teller">Google Play <span aria-hidden="true">↗</span></a></div>
+            <div class="project-links"><a href="https://play.google.com/store/apps/details?id=com.yourStoryTeller.Zmq" aria-label="Google Play for Your Story Teller" data-i18n-aria-label="google.play.for.your.story.teller">Google Play <span aria-hidden="true">↗</span></a></div>
           </article>
           <article class="project" data-category="Health &amp; community">
-            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-comments"></i></span><span class="project-type">Health &amp; community</span></div>
+            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-comments"></i></span><span class="project-type" data-i18n="health.community">Health &amp; community</span></div>
             <h3>SBCC</h3>
-            <p class="project-period">Feb 2019 – Nov 2019</p>
-            <p>A multilingual social and behaviour change app covering health, nutrition and sanitation. Built multimedia lessons, quizzes and offline access.</p>
+            <p class="project-period" data-end="2019-11" data-start="2019-02">Feb 2019 – Nov 2019</p>
+            <p data-i18n="a.multilingual.social.and.behaviour.change.app">A multilingual social and behaviour change app covering health, nutrition and sanitation. Built multimedia lessons, quizzes and offline access.</p>
             <div class="chips"><span class="chip">Kotlin</span><span class="chip">Room</span><span class="chip">ExoPlayer</span></div>
-            <div class="project-links"><a href="https://play.google.com/store/apps/details?id=com.zmq.uni.sbcc" aria-label="Google Play for SBCC">Google Play <span aria-hidden="true">↗</span></a></div>
+            <div class="project-links"><a href="https://play.google.com/store/apps/details?id=com.zmq.uni.sbcc" aria-label="Google Play for SBCC" data-i18n-aria-label="google.play.for.sbcc">Google Play <span aria-hidden="true">↗</span></a></div>
           </article>
         </div>
       </div>
@@ -463,21 +645,21 @@
 
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="container">
-        <div class="section-head reveal"><span class="section-kicker">A little about me</span><h2 id="about-title">Engineering products people rely on.</h2><p>Product-minded Android engineering, backed by production experience across multiple domains.</p></div>
+        <div class="section-head reveal"><span class="section-kicker" data-i18n="a.little.about.me">A little about me</span><h2 id="about-title" data-i18n="engineering.products.people.rely.on">Engineering products people rely on.</h2><p data-i18n="product.minded.android.engineering.backed.by.production">Product-minded Android engineering, backed by production experience across multiple domains.</p></div>
         <div class="about-grid">
           <div class="about-copy reveal">
-            <p>I’m <strong>Md Hafiz</strong>, a Senior Android Developer with <strong>8.5+ years of experience</strong> building and maintaining production Android applications across news, healthcare and automotive domains.</p>
-            <p>At <strong>The Indian Express</strong>, I work on The Indian Express, Financial Express, Loksatta and IE Car. These applications have collectively surpassed <strong>1 million Google Play downloads</strong>. My work spans application architecture, feature delivery, integrations, production debugging, performance and release quality.</p>
-            <p>Previously at <strong>ZMQ Technology for Development</strong>, I helped build healthcare and social-sector apps, including Vishwaas Toolkit and ASHA Case Management Toolkit, supporting solutions that reached <strong>500K+ users</strong>. I also contributed to a reported <strong>15% reduction in production crashes</strong>.</p>
-            <div class="about-note"><i class="fa-solid fa-compass" aria-hidden="true"></i><p>I value clean architecture, pragmatic problem-solving, thoughtful collaboration and mentoring — with a focus on shipping maintainable software that performs reliably in the real world.</p></div>
+            <p data-i18n="i.m.md.hafiz.a.senior.android">I’m <strong>Md Hafiz</strong>, a Senior Android Developer with <strong>8.5+ years of experience</strong> building and maintaining production Android applications across news, healthcare and automotive domains.</p>
+            <p data-i18n="at.the.indian.express.i.work.on">At <strong>The Indian Express</strong>, I work on The Indian Express, Financial Express, Loksatta and IE Car. These applications have collectively surpassed <strong>1 million Google Play downloads</strong>. My work spans application architecture, feature delivery, integrations, production debugging, performance and release quality.</p>
+            <p data-i18n="previously.at.zmq.technology.for.development.i">Previously at <strong>ZMQ Technology for Development</strong>, I helped build healthcare and social-sector apps, including Vishwaas Toolkit and ASHA Case Management Toolkit, supporting solutions that reached <strong>500K+ users</strong>. I also contributed to a reported <strong>15% reduction in production crashes</strong>.</p>
+            <div class="about-note"><i class="fa-solid fa-compass" aria-hidden="true"></i><p data-i18n="i.value.clean.architecture.pragmatic.problem.solving">I value clean architecture, pragmatic problem-solving, thoughtful collaboration and mentoring — with a focus on shipping maintainable software that performs reliably in the real world.</p></div>
           </div>
-          <div class="metric-grid reveal" aria-label="Career metrics">
-            <div class="metric"><strong>1M+</strong><span>Cumulative Google Play downloads</span></div>
-            <div class="metric"><strong>500K+</strong><span>Users reached by healthcare solutions</span></div>
-            <div class="metric"><strong>4+</strong><span>Healthcare Android apps launched</span></div>
-            <div class="metric"><strong>15%</strong><span>Reported crash reduction at ZMQ</span></div>
-            <div class="metric"><strong>4</strong><span>Android developers mentored</span></div>
-            <div class="metric"><strong>3</strong><span>Core domains: news, health, automotive</span></div>
+          <div class="metric-grid reveal" aria-label="Career metrics" data-i18n-aria-label="career.metrics">
+            <div class="metric"><strong><bdi dir="ltr">1M+</bdi></strong><span data-i18n="cumulative.google.play.downloads">Cumulative Google Play downloads</span></div>
+            <div class="metric"><strong><bdi dir="ltr">500K+</bdi></strong><span data-i18n="users.reached.by.healthcare.solutions">Users reached by healthcare solutions</span></div>
+            <div class="metric"><strong><bdi dir="ltr">4+</bdi></strong><span data-i18n="healthcare.android.apps.launched">Healthcare Android apps launched</span></div>
+            <div class="metric"><strong><bdi dir="ltr">15%</bdi></strong><span data-i18n="reported.crash.reduction.at.zmq">Reported crash reduction at ZMQ</span></div>
+            <div class="metric"><strong><bdi dir="ltr">4</bdi></strong><span data-i18n="android.developers.mentored">Android developers mentored</span></div>
+            <div class="metric"><strong><bdi dir="ltr">3</bdi></strong><span data-i18n="core.domains.news.health.automotive">Core domains: news, health, automotive</span></div>
           </div>
         </div>
       </div>
@@ -485,67 +667,67 @@
 
     <section class="section alt" id="skills" aria-labelledby="skills-title">
       <div class="container">
-        <div class="section-head reveal"><h2 id="skills-title">Android skills</h2></div>
+        <div class="section-head reveal"><h2 id="skills-title" data-i18n="android.skills">Android skills</h2></div>
         <div class="skill-groups">
-          <article class="skill-group reveal"><div class="skill-heading"><span class="skill-icon"><i class="fa-brands fa-android"></i></span><h3>Android Development</h3></div><div class="chips"><span class="chip emphasis">Android SDK</span><span class="chip emphasis">Jetpack Compose</span><span class="chip">AndroidX</span><span class="chip">XML</span><span class="chip">Material 3</span><span class="chip">Navigation</span><span class="chip">ViewModel</span><span class="chip">Room</span><span class="chip">WorkManager</span><span class="chip">DataStore</span><span class="chip">Paging 3</span></div></article>
-          <article class="skill-group reveal"><div class="skill-heading"><span class="skill-icon"><i class="fa-solid fa-code"></i></span><h3>Programming Languages</h3></div><div class="chips"><span class="chip emphasis">Kotlin</span><span class="chip emphasis">Java</span></div></article>
-          <article class="skill-group reveal"><div class="skill-heading"><span class="skill-icon"><i class="fa-solid fa-cubes"></i></span><h3>Architecture &amp; Design</h3></div><div class="chips"><span class="chip emphasis">MVVM</span><span class="chip emphasis">Clean Architecture</span><span class="chip">MVI</span><span class="chip">SOLID</span><span class="chip">Repository Pattern</span><span class="chip">Offline-first architecture</span></div></article>
-          <article class="skill-group reveal"><div class="skill-heading"><span class="skill-icon"><i class="fa-solid fa-arrows-rotate"></i></span><h3>Concurrency &amp; Reactive</h3></div><div class="chips"><span class="chip emphasis">Coroutines</span><span class="chip">Flow</span><span class="chip">StateFlow</span><span class="chip">SharedFlow</span></div></article>
-          <article class="skill-group reveal"><div class="skill-heading"><span class="skill-icon"><i class="fa-solid fa-cloud-arrow-down"></i></span><h3>Networking &amp; APIs</h3></div><div class="chips"><span class="chip emphasis">Retrofit</span><span class="chip">REST APIs</span><span class="chip">JSON</span></div></article>
-          <article class="skill-group reveal"><div class="skill-heading"><span class="skill-icon"><i class="fa-solid fa-diagram-project"></i></span><h3>Dependency Injection</h3></div><div class="chips"><span class="chip emphasis">Hilt</span><span class="chip">Dagger</span></div></article>
-          <article class="skill-group reveal"><div class="skill-heading"><span class="skill-icon"><i class="fa-solid fa-fire"></i></span><h3>Firebase &amp; Engagement</h3></div><div class="chips"><span class="chip">Crashlytics</span><span class="chip">Analytics</span><span class="chip">FCM</span><span class="chip">Remote Config</span><span class="chip">Android App Links</span><span class="chip">MoEngage</span><span class="chip">CleverTap</span></div></article>
-          <article class="skill-group reveal"><div class="skill-heading"><span class="skill-icon"><i class="fa-solid fa-car-side"></i></span><h3>Media &amp; Automotive</h3></div><div class="chips"><span class="chip emphasis">Android Automotive OS</span><span class="chip">Media3</span><span class="chip">ExoPlayer</span></div></article>
-          <article class="skill-group reveal"><div class="skill-heading"><span class="skill-icon"><i class="fa-solid fa-vial"></i></span><h3>Testing &amp; Quality</h3></div><div class="chips"><span class="chip">JUnit</span><span class="chip">Mockito</span><span class="chip">Espresso</span><span class="chip">Unit Testing</span><span class="chip">UI Testing</span><span class="chip">ANR Analysis</span></div></article>
-          <article class="skill-group reveal"><div class="skill-heading"><span class="skill-icon"><i class="fa-solid fa-screwdriver-wrench"></i></span><h3>Developer Tools</h3></div><div class="chips"><span class="chip">Android Studio</span><span class="chip">IntelliJ IDEA</span><span class="chip">Git</span><span class="chip">Gradle</span><span class="chip">Google Play Console</span><span class="chip">CI/CD</span><span class="chip">Jira</span></div></article>
-          <article class="skill-group reveal"><div class="skill-heading"><span class="skill-icon"><i class="fa-solid fa-people-group"></i></span><h3>Design &amp; Collaboration</h3></div><div class="chips"><span class="chip">Slack</span><span class="chip">Figma</span><span class="chip">Zeplin</span><span class="chip">Code Reviews</span><span class="chip">Agile</span></div></article>
-          <article class="skill-group reveal"><div class="skill-heading"><span class="skill-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span><h3>AI-assisted Development</h3></div><div class="chips"><span class="chip">OpenAI Codex</span><span class="chip">Google Antigravity</span><span class="chip">AI-powered coding tools</span></div></article>
+          <article class="skill-group reveal"><div class="skill-heading"><span class="skill-icon"><i class="fa-brands fa-android"></i></span><h3 data-i18n="android.development">Android Development</h3></div><div class="chips"><span class="chip emphasis">Android SDK</span><span class="chip emphasis">Jetpack Compose</span><span class="chip">AndroidX</span><span class="chip">XML</span><span class="chip">Material 3</span><span class="chip" data-i18n="navigation">Navigation</span><span class="chip">ViewModel</span><span class="chip">Room</span><span class="chip">WorkManager</span><span class="chip">DataStore</span><span class="chip">Paging 3</span></div></article>
+          <article class="skill-group reveal"><div class="skill-heading"><span class="skill-icon"><i class="fa-solid fa-code"></i></span><h3 data-i18n="programming.languages">Programming Languages</h3></div><div class="chips"><span class="chip emphasis">Kotlin</span><span class="chip emphasis">Java</span></div></article>
+          <article class="skill-group reveal"><div class="skill-heading"><span class="skill-icon"><i class="fa-solid fa-cubes"></i></span><h3 data-i18n="architecture.design">Architecture &amp; Design</h3></div><div class="chips"><span class="chip emphasis">MVVM</span><span class="chip emphasis" data-i18n="clean.architecture">Clean Architecture</span><span class="chip">MVI</span><span class="chip">SOLID</span><span class="chip" data-i18n="repository.pattern">Repository Pattern</span><span class="chip" data-i18n="offline.first.architecture">Offline-first architecture</span></div></article>
+          <article class="skill-group reveal"><div class="skill-heading"><span class="skill-icon"><i class="fa-solid fa-arrows-rotate"></i></span><h3 data-i18n="concurrency.reactive">Concurrency &amp; Reactive</h3></div><div class="chips"><span class="chip emphasis" data-i18n="coroutines">Coroutines</span><span class="chip">Flow</span><span class="chip">StateFlow</span><span class="chip">SharedFlow</span></div></article>
+          <article class="skill-group reveal"><div class="skill-heading"><span class="skill-icon"><i class="fa-solid fa-cloud-arrow-down"></i></span><h3 data-i18n="networking.apis">Networking &amp; APIs</h3></div><div class="chips"><span class="chip emphasis">Retrofit</span><span class="chip">REST APIs</span><span class="chip">JSON</span></div></article>
+          <article class="skill-group reveal"><div class="skill-heading"><span class="skill-icon"><i class="fa-solid fa-diagram-project"></i></span><h3 data-i18n="dependency.injection">Dependency Injection</h3></div><div class="chips"><span class="chip emphasis">Hilt</span><span class="chip">Dagger</span></div></article>
+          <article class="skill-group reveal"><div class="skill-heading"><span class="skill-icon"><i class="fa-solid fa-fire"></i></span><h3 data-i18n="firebase.engagement">Firebase &amp; Engagement</h3></div><div class="chips"><span class="chip">Crashlytics</span><span class="chip" data-i18n="analytics">Analytics</span><span class="chip">FCM</span><span class="chip">Remote Config</span><span class="chip">Android App Links</span><span class="chip">MoEngage</span><span class="chip">CleverTap</span></div></article>
+          <article class="skill-group reveal"><div class="skill-heading"><span class="skill-icon"><i class="fa-solid fa-car-side"></i></span><h3 data-i18n="media.automotive">Media &amp; Automotive</h3></div><div class="chips"><span class="chip emphasis">Android Automotive OS</span><span class="chip">Media3</span><span class="chip">ExoPlayer</span></div></article>
+          <article class="skill-group reveal"><div class="skill-heading"><span class="skill-icon"><i class="fa-solid fa-vial"></i></span><h3 data-i18n="testing.quality">Testing &amp; Quality</h3></div><div class="chips"><span class="chip">JUnit</span><span class="chip">Mockito</span><span class="chip">Espresso</span><span class="chip" data-i18n="unit.testing">Unit Testing</span><span class="chip" data-i18n="ui.testing">UI Testing</span><span class="chip" data-i18n="anr.analysis">ANR Analysis</span></div></article>
+          <article class="skill-group reveal"><div class="skill-heading"><span class="skill-icon"><i class="fa-solid fa-screwdriver-wrench"></i></span><h3 data-i18n="developer.tools">Developer Tools</h3></div><div class="chips"><span class="chip">Android Studio</span><span class="chip">IntelliJ IDEA</span><span class="chip">Git</span><span class="chip">Gradle</span><span class="chip">Google Play Console</span><span class="chip">CI/CD</span><span class="chip">Jira</span></div></article>
+          <article class="skill-group reveal"><div class="skill-heading"><span class="skill-icon"><i class="fa-solid fa-people-group"></i></span><h3 data-i18n="design.collaboration">Design &amp; Collaboration</h3></div><div class="chips"><span class="chip">Slack</span><span class="chip">Figma</span><span class="chip">Zeplin</span><span class="chip" data-i18n="code.reviews">Code Reviews</span><span class="chip" data-i18n="agile">Agile</span></div></article>
+          <article class="skill-group reveal"><div class="skill-heading"><span class="skill-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span><h3 data-i18n="ai.assisted.development">AI-assisted Development</h3></div><div class="chips"><span class="chip">OpenAI Codex</span><span class="chip">Google Antigravity</span><span class="chip" data-i18n="ai.powered.coding.tools">AI-powered coding tools</span></div></article>
           <article class="skill-group performance-group">
-            <div class="skill-heading"><span class="skill-icon" aria-hidden="true"><i class="fa-solid fa-gauge-high"></i></span><h3>App Performance &amp; Release</h3></div>
-            <div class="chips"><span class="chip">R8</span><span class="chip">ProGuard keep rules</span><span class="chip">Code &amp; resource shrinking</span><span class="chip">WebP optimization</span><span class="chip">Crash &amp; ANR analysis</span></div>
+            <div class="skill-heading"><span class="skill-icon" aria-hidden="true"><i class="fa-solid fa-gauge-high"></i></span><h3 data-i18n="app.performance.release">App Performance &amp; Release</h3></div>
+            <div class="chips"><span class="chip">R8</span><span class="chip" data-i18n="proguard.keep.rules">ProGuard keep rules</span><span class="chip" data-i18n="code.resource.shrinking">Code &amp; resource shrinking</span><span class="chip" data-i18n="webp.optimization">WebP optimization</span><span class="chip" data-i18n="crash.anr.analysis">Crash &amp; ANR analysis</span></div>
           </article>
         </div>
         <aside class="skill-group skill-topics" aria-labelledby="current-topics">
-          <h3 id="current-topics">Current Android topics</h3>
-          <p>Tools and practices worth following for modern Android development.</p>
-          <div class="chips"><span class="chip">Baseline &amp; Startup Profiles</span><span class="chip">Macrobenchmark</span><span class="chip">Compose UI testing</span><span class="chip">Adaptive Compose layouts</span><span class="chip">Kotlin Multiplatform</span><span class="chip">Gradle Kotlin DSL</span><span class="chip">Play Integrity API</span></div>
+          <h3 id="current-topics" data-i18n="current.android.topics">Current Android topics</h3>
+          <p data-i18n="tools.and.practices.worth.following.for.modern">Tools and practices worth following for modern Android development.</p>
+          <div class="chips"><span class="chip" data-i18n="baseline.startup.profiles">Baseline &amp; Startup Profiles</span><span class="chip">Macrobenchmark</span><span class="chip" data-i18n="compose.ui.testing">Compose UI testing</span><span class="chip" data-i18n="adaptive.compose.layouts">Adaptive Compose layouts</span><span class="chip">Kotlin Multiplatform</span><span class="chip">Gradle Kotlin DSL</span><span class="chip">Play Integrity API</span></div>
         </aside>
       </div>
     </section>
 
     <section class="section" id="experience" aria-labelledby="experience-title">
       <div class="container">
-        <div class="section-head reveal"><span class="section-kicker">Career journey</span><h2 id="experience-title">Experience that spans products and people.</h2><p>Building for large audiences, real-world constraints and long-term maintainability.</p></div>
+        <div class="section-head reveal"><span class="section-kicker" data-i18n="career.journey">Career journey</span><h2 id="experience-title" data-i18n="experience.that.spans.products.and.people">Experience that spans products and people.</h2><p data-i18n="building.for.large.audiences.real.world.constraints">Building for large audiences, real-world constraints and long-term maintainability.</p></div>
         <div class="timeline">
           <article class="experience reveal">
-            <div class="experience-meta"><span class="period">Sep 2021 — Present</span><span class="place">Noida, India</span></div>
+            <div class="experience-meta"><span class="period" data-start="2021-09">Sep 2021 — Present</span><span class="place" data-i18n="noida.india">Noida, India</span></div>
             <div class="experience-card">
-              <h3>The Indian Express Pvt. Ltd.</h3><div class="role">Senior Android Developer</div>
-              <p>Develop and maintain production Android applications — The Indian Express, Financial Express, Loksatta and IE Car — collectively surpassing 1 million cumulative Google Play downloads.</p>
+              <h3>The Indian Express Pvt. Ltd.</h3><div class="role" data-i18n="senior.android.developer">Senior Android Developer</div>
+              <p data-i18n="develop.and.maintain.production.android.applications.the">Develop and maintain production Android applications — The Indian Express, Financial Express, Loksatta and IE Car — collectively surpassing 1 million cumulative Google Play downloads.</p>
               <ul>
-                <li>Built the <strong>IE Car Android Automotive OS app</strong>, delivering an in-car experience for podcasts and short-form content.</li>
-                <li>Designed scalable app components using <strong>MVVM and Clean Architecture</strong> to improve modularity and maintainability.</li>
-                <li>Implemented Navigation Component patterns, deep linking and structured user journeys across multiple applications.</li>
-                <li>Integrated Firebase Analytics, FCM, Remote Config, Dynamic Links and Crashlytics, alongside engagement and monetisation SDKs.</li>
-                <li>Investigated and resolved production crashes and ANRs using Crashlytics and Google Play Console.</li>
-                <li>Conducted code reviews, contributed to technical decisions and <strong>mentored four Android developers</strong>.</li>
-                <li>Used Kotlin Coroutines and Flow to manage asynchronous work and responsive UI states.</li>
+                <li data-i18n="built.the.ie.car.android.automotive.os">Built the <strong>IE Car Android Automotive OS app</strong>, delivering an in-car experience for podcasts and short-form content.</li>
+                <li data-i18n="designed.scalable.app.components.using.mvvm.and">Designed scalable app components using <strong>MVVM and Clean Architecture</strong> to improve modularity and maintainability.</li>
+                <li data-i18n="implemented.navigation.component.patterns.deep.linking.and">Implemented Navigation Component patterns, deep linking and structured user journeys across multiple applications.</li>
+                <li data-i18n="integrated.firebase.analytics.fcm.remote.config.dynamic">Integrated Firebase Analytics, FCM, Remote Config, Dynamic Links and Crashlytics, alongside engagement and monetisation SDKs.</li>
+                <li data-i18n="investigated.and.resolved.production.crashes.and.anrs">Investigated and resolved production crashes and ANRs using Crashlytics and Google Play Console.</li>
+                <li data-i18n="conducted.code.reviews.contributed.to.technical.decisions">Conducted code reviews, contributed to technical decisions and <strong>mentored four Android developers</strong>.</li>
+                <li data-i18n="used.kotlin.coroutines.and.flow.to.manage">Used Kotlin Coroutines and Flow to manage asynchronous work and responsive UI states.</li>
               </ul>
-              <div class="tech-line"><span>Kotlin</span><span>Java</span><span>Jetpack Compose</span><span>MVVM</span><span>Clean Architecture</span><span>Firebase</span><span>Android Automotive OS</span><span>Media3</span></div>
+              <div class="tech-line"><span>Kotlin</span><span>Java</span><span>Jetpack Compose</span><span>MVVM</span><span data-i18n="clean.architecture">Clean Architecture</span><span>Firebase</span><span>Android Automotive OS</span><span>Media3</span></div>
             </div>
           </article>
           <article class="experience reveal">
-            <div class="experience-meta"><span class="period">Jan 2018 — Sep 2021</span><span class="place">New Delhi, India</span></div>
+            <div class="experience-meta"><span class="period" data-end="2021-09" data-start="2018-01">Jan 2018 — Sep 2021</span><span class="place" data-i18n="new.delhi.india">New Delhi, India</span></div>
             <div class="experience-card">
-              <h3>ZMQ Technology for Development</h3><div class="role">Software Engineer</div>
-              <p>Designed, developed and deployed Android applications for healthcare and social-sector programmes, contributing across the full development lifecycle.</p>
+              <h3>ZMQ Technology for Development</h3><div class="role" data-i18n="software.engineer">Software Engineer</div>
+              <p data-i18n="designed.developed.and.deployed.android.applications.for">Designed, developed and deployed Android applications for healthcare and social-sector programmes, contributing across the full development lifecycle.</p>
               <ul>
-                <li>Built <strong>Vishwaas Toolkit and ASHA Case Management Toolkit</strong> using Kotlin and Java, supporting solutions that reached 500K+ users.</li>
-                <li>Worked on location tracking, offline-to-online data synchronisation and application stability.</li>
-                <li>Integrated Firebase and backend APIs for cloud storage and real-time data updates.</li>
-                <li>Contributed to a reported <strong>15% reduction in production crashes</strong> through issue resolution and optimisation.</li>
-                <li>Launched 4+ healthcare Android apps, including <strong>TB StoryTeller and Pneumonia StoryTeller</strong>, for public-sector use.</li>
+                <li data-i18n="built.vishwaas.toolkit.and.asha.case.management">Built <strong>Vishwaas Toolkit and ASHA Case Management Toolkit</strong> using Kotlin and Java, supporting solutions that reached 500K+ users.</li>
+                <li data-i18n="worked.on.location.tracking.offline.to.online">Worked on location tracking, offline-to-online data synchronisation and application stability.</li>
+                <li data-i18n="integrated.firebase.and.backend.apis.for.cloud">Integrated Firebase and backend APIs for cloud storage and real-time data updates.</li>
+                <li data-i18n="contributed.to.a.reported.15.reduction.in">Contributed to a reported <strong>15% reduction in production crashes</strong> through issue resolution and optimisation.</li>
+                <li data-i18n="launched.4.healthcare.android.apps.including.tb">Launched 4+ healthcare Android apps, including <strong>TB StoryTeller and Pneumonia StoryTeller</strong>, for public-sector use.</li>
               </ul>
-              <div class="tech-line"><span>Android</span><span>Kotlin</span><span>Java</span><span>Firebase</span><span>Offline-first</span><span>Data Synchronisation</span></div>
+              <div class="tech-line"><span>Android</span><span>Kotlin</span><span>Java</span><span>Firebase</span><span data-i18n="offline.first">Offline-first</span><span data-i18n="data.synchronisation">Data Synchronisation</span></div>
             </div>
           </article>
         </div>
@@ -554,87 +736,67 @@
 
     <section class="section" id="approach" aria-labelledby="approach-title">
       <div class="container">
-        <div class="section-head reveal"><span class="section-kicker">How I work</span><h2 id="approach-title">Thoughtful engineering, end to end.</h2><p>From architecture and implementation to stability, collaboration and release.</p></div>
+        <div class="section-head reveal"><span class="section-kicker" data-i18n="how.i.work">How I work</span><h2 id="approach-title" data-i18n="thoughtful.engineering.end.to.end">Thoughtful engineering, end to end.</h2><p data-i18n="from.architecture.and.implementation.to.stability.collaboration">From architecture and implementation to stability, collaboration and release.</p></div>
         <div class="architecture">
-          <div class="architecture-copy reveal"><h3 style="font-size:1.35rem;letter-spacing:-.05em;margin:0 0 12px">Clean boundaries. Clear responsibilities.</h3><p>I use architectural patterns such as MVVM and Clean Architecture to separate presentation, business logic and data concerns. The goal is code that is easier to understand, test, extend and maintain as products grow.</p><div class="chips"><span class="chip emphasis">MVVM</span><span class="chip">Clean Architecture</span><span class="chip">SOLID</span><span class="chip">Coroutines &amp; Flow</span><span class="chip">Dependency Injection</span><span class="chip">Offline-first</span></div></div>
-          <div class="architecture-stack reveal" aria-label="Illustrative application architecture layers"><div class="layer primary"><span><i class="fa-solid fa-mobile-screen-button"></i> Presentation layer</span><span>Compose / XML</span></div><div class="layer-arrow"><i class="fa-solid fa-arrow-down"></i></div><div class="layer"><span><i class="fa-solid fa-diagram-next"></i> State &amp; ViewModel</span><span>StateFlow</span></div><div class="layer-arrow"><i class="fa-solid fa-arrow-down"></i></div><div class="layer"><span><i class="fa-solid fa-gears"></i> Domain layer</span><span>Use cases</span></div><div class="layer-arrow"><i class="fa-solid fa-arrow-down"></i></div><div class="layer primary"><span><i class="fa-solid fa-database"></i> Data layer</span><span>Repository</span></div><div class="layer-arrow"><i class="fa-solid fa-arrow-down"></i></div><div class="layer"><span><i class="fa-solid fa-cloud"></i> Data sources</span><span>Remote / Local</span></div></div>
+          <div class="architecture-copy reveal"><h3 style="font-size:1.35rem;letter-spacing:-.05em;margin:0 0 12px" data-i18n="clean.boundaries.clear.responsibilities">Clean boundaries. Clear responsibilities.</h3><p data-i18n="i.use.architectural.patterns.such.as.mvvm">I use architectural patterns such as MVVM and Clean Architecture to separate presentation, business logic and data concerns. The goal is code that is easier to understand, test, extend and maintain as products grow.</p><div class="chips"><span class="chip emphasis">MVVM</span><span class="chip" data-i18n="clean.architecture">Clean Architecture</span><span class="chip">SOLID</span><span class="chip" data-i18n="coroutines.flow">Coroutines &amp; Flow</span><span class="chip" data-i18n="dependency.injection">Dependency Injection</span><span class="chip" data-i18n="offline.first">Offline-first</span></div></div>
+          <div class="architecture-stack reveal" aria-label="Illustrative application architecture layers" data-i18n-aria-label="illustrative.application.architecture.layers"><div class="layer primary"><span><i class="fa-solid fa-mobile-screen-button"></i> <span data-i18n="presentation.layer">Presentation layer</span></span><span>Compose / XML</span></div><div class="layer-arrow"><i class="fa-solid fa-arrow-down"></i></div><div class="layer"><span><i class="fa-solid fa-diagram-next"></i> <span data-i18n="state.viewmodel">State &amp; ViewModel</span></span><span>StateFlow</span></div><div class="layer-arrow"><i class="fa-solid fa-arrow-down"></i></div><div class="layer"><span><i class="fa-solid fa-gears"></i> <span data-i18n="domain.layer">Domain layer</span></span><span data-i18n="use.cases">Use cases</span></div><div class="layer-arrow"><i class="fa-solid fa-arrow-down"></i></div><div class="layer primary"><span><i class="fa-solid fa-database"></i> <span data-i18n="data.layer">Data layer</span></span><span data-i18n="repository">Repository</span></div><div class="layer-arrow"><i class="fa-solid fa-arrow-down"></i></div><div class="layer"><span><i class="fa-solid fa-cloud"></i> <span data-i18n="data.sources">Data sources</span></span><span data-i18n="remote.local">Remote / Local</span></div></div>
         </div>
         <div class="engineering-grid" style="margin-top:32px">
-          <article class="engineering-card reveal"><i class="fa-solid fa-shield-halved"></i><h3>Production quality</h3><p>Crash and ANR investigation, diagnostics and reliability improvements.</p></article>
-          <article class="engineering-card reveal"><i class="fa-solid fa-gauge-high"></i><h3>Performance</h3><p>Responsive UI, efficient asynchronous work and targeted optimisation.</p></article>
-          <article class="engineering-card reveal"><i class="fa-solid fa-rocket"></i><h3>Release delivery</h3><p>Play Store releases, regression testing and production support.</p></article>
-          <article class="engineering-card reveal"><i class="fa-solid fa-people-arrows-left-right"></i><h3>Team collaboration</h3><p>Code reviews, mentoring, Agile delivery and cross-functional teamwork.</p></article>
+          <article class="engineering-card reveal"><i class="fa-solid fa-shield-halved"></i><h3 data-i18n="production.quality">Production quality</h3><p data-i18n="crash.and.anr.investigation.diagnostics.and.reliability">Crash and ANR investigation, diagnostics and reliability improvements.</p></article>
+          <article class="engineering-card reveal"><i class="fa-solid fa-gauge-high"></i><h3 data-i18n="performance">Performance</h3><p data-i18n="responsive.ui.efficient.asynchronous.work.and.targeted">Responsive UI, efficient asynchronous work and targeted optimisation.</p></article>
+          <article class="engineering-card reveal"><i class="fa-solid fa-rocket"></i><h3 data-i18n="release.delivery">Release delivery</h3><p data-i18n="play.store.releases.regression.testing.and.production">Play Store releases, regression testing and production support.</p></article>
+          <article class="engineering-card reveal"><i class="fa-solid fa-people-arrows-left-right"></i><h3 data-i18n="team.collaboration">Team collaboration</h3><p data-i18n="code.reviews.mentoring.agile.delivery.and.cross">Code reviews, mentoring, Agile delivery and cross-functional teamwork.</p></article>
         </div>
       </div>
     </section>
 
     <section class="section alt" id="recognition" aria-labelledby="recognition-title">
       <div class="container">
-        <div class="section-head reveal"><span class="section-kicker">Recognition</span><h2 id="recognition-title">Work recognised by teams.</h2><p>Milestones and awards from my professional journey.</p></div>
+        <div class="section-head reveal"><span class="section-kicker" data-i18n="recognition">Recognition</span><h2 id="recognition-title" data-i18n="work.recognised.by.teams">Work recognised by teams.</h2><p data-i18n="milestones.and.awards.from.my.professional.journey">Milestones and awards from my professional journey.</p></div>
         <div class="awards-grid">
-          <article class="award reveal"><span class="award-icon"><i class="fa-solid fa-trophy"></i></span><div><h3>IE Hack 2023 Winner</h3><p>Recognised for work focused on improving application notification click-through rate.</p></div></article>
-          <article class="award reveal"><span class="award-icon"><i class="fa-solid fa-star"></i></span><div><h3>Employee of the Year · 2020</h3><p>Recognised for outstanding professional contributions.</p></div></article>
-          <article class="award reveal"><span class="award-icon"><i class="fa-solid fa-medal"></i></span><div><h3>Employee of the Month · 2025</h3><p>Recognised at The Indian Express for contribution and delivery impact.</p></div></article>
+          <article class="award reveal"><span class="award-icon"><i class="fa-solid fa-trophy"></i></span><div><h3 data-i18n="ie.hack.2023.winner">IE Hack 2023 Winner</h3><p data-i18n="recognised.for.work.focused.on.improving.application">Recognised for work focused on improving application notification click-through rate.</p></div></article>
+          <article class="award reveal"><span class="award-icon"><i class="fa-solid fa-star"></i></span><div><h3 data-i18n="employee.of.the.year.2020">Employee of the Year · 2020</h3><p data-i18n="recognised.for.outstanding.professional.contributions">Recognised for outstanding professional contributions.</p></div></article>
+          <article class="award reveal"><span class="award-icon"><i class="fa-solid fa-medal"></i></span><div><h3 data-i18n="employee.of.the.month.2025">Employee of the Month · 2025</h3><p data-i18n="recognised.at.the.indian.express.for.contribution">Recognised at The Indian Express for contribution and delivery impact.</p></div></article>
         </div>
       </div>
     </section>
 
     <section class="section" id="opportunities" aria-labelledby="opportunities-title">
-      <div class="container"><div class="opportunity reveal"><span class="section-kicker">Next chapter</span><h2 id="opportunities-title">Let’s build something meaningful.</h2><p>I’m interested in opportunities where I can contribute to Android products, guide engineering decisions and help teams deliver reliable mobile experiences.</p><div class="role-chips"><span>Senior Android Developer</span><span>Lead Android Developer</span><span>Android Tech Lead</span><span>Mobile Architect</span><span>Android Automotive</span></div><a class="btn btn-primary" href="mailto:mdhafiz7215@gmail.com?subject=Android%20Development%20Opportunity%20-%20Md%20Hafiz"><i class="fa-regular fa-envelope"></i> Discuss an opportunity</a></div></div>
+      <div class="container"><div class="opportunity reveal"><span class="section-kicker" data-i18n="next.chapter">Next chapter</span><h2 id="opportunities-title" data-i18n="let.s.build.something.meaningful">Let’s build something meaningful.</h2><p data-i18n="i.m.interested.in.opportunities.where.i">I’m interested in opportunities where I can contribute to Android products, guide engineering decisions and help teams deliver reliable mobile experiences.</p><div class="role-chips"><span data-i18n="senior.android.developer">Senior Android Developer</span><span data-i18n="lead.android.developer">Lead Android Developer</span><span data-i18n="android.tech.lead">Android Tech Lead</span><span data-i18n="mobile.architect">Mobile Architect</span><span data-i18n="android.automotive">Android Automotive</span></div><a class="btn btn-primary" href="mailto:mdhafiz7215@gmail.com?subject=Android%20Development%20Opportunity%20-%20Md%20Hafiz"><i class="fa-regular fa-envelope"></i> <span data-i18n="discuss.an.opportunity">Discuss an opportunity</span></a></div></div>
     </section>
 
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="container contact-layout">
-        <div class="reveal"><span class="eyebrow">Contact</span><h2 id="contact-title" style="margin-top:18px">Have a challenging Android problem?</h2><p class="contact-copy">I’d be glad to connect with engineering leaders, recruiters and teams building thoughtful mobile products. Reach out for professional opportunities or a technical conversation.</p><div class="hero-actions"><a class="btn btn-primary" href="mailto:mdhafiz7215@gmail.com?subject=Let's%20connect%20-%20Md%20Hafiz"><i class="fa-regular fa-paper-plane"></i> Email Md Hafiz</a><a class="btn btn-ghost" href="https://www.linkedin.com/in/ermdhafiz/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in"></i> Connect on LinkedIn</a></div></div>
+        <div class="reveal"><span class="eyebrow" data-i18n="contact">Contact</span><h2 id="contact-title" style="margin-top:18px" data-i18n="have.a.challenging.android.problem">Have a challenging Android problem?</h2><p class="contact-copy" data-i18n="i.d.be.glad.to.connect.with">I’d be glad to connect with engineering leaders, recruiters and teams building thoughtful mobile products. Reach out for professional opportunities or a technical conversation.</p><div class="hero-actions"><a class="btn btn-primary" href="mailto:mdhafiz7215@gmail.com?subject=Let's%20connect%20-%20Md%20Hafiz"><i class="fa-regular fa-paper-plane"></i> <span data-i18n="email.md.hafiz">Email Md Hafiz</span></a><a class="btn btn-ghost" href="https://www.linkedin.com/in/ermdhafiz/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in"></i> <span data-i18n="connect.on.linkedin">Connect on LinkedIn</span></a></div></div>
         <div class="contact-list reveal">
-          <a class="contact-item" href="mailto:mdhafiz7215@gmail.com"><i class="fa-regular fa-envelope"></i><span>mdhafiz7215@gmail.com</span></a>
-          <a class="contact-item" href="tel:+918092308016"><i class="fa-solid fa-phone"></i><span>+91 8092308016</span></a>
-          <a class="contact-item" href="https://www.linkedin.com/in/ermdhafiz/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in"></i><span>linkedin.com/in/ermdhafiz</span></a>
-          <div class="contact-item"><i class="fa-solid fa-location-dot"></i><span>Noida, Uttar Pradesh, India</span></div>
+          <a class="contact-item" href="mailto:mdhafiz7215@gmail.com"><i class="fa-regular fa-envelope"></i><bdi dir="ltr">mdhafiz7215@gmail.com</bdi></a>
+          <a class="contact-item" href="tel:+918092308016"><i class="fa-solid fa-phone"></i><bdi dir="ltr">+91 8092308016</bdi></a>
+          <a class="contact-item" href="https://www.linkedin.com/in/ermdhafiz/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in"></i><bdi dir="ltr">linkedin.com/in/ermdhafiz</bdi></a>
+          <div class="contact-item"><i class="fa-solid fa-location-dot"></i><span data-i18n="noida.uttar.pradesh.india">Noida, Uttar Pradesh, India</span></div>
         </div>
-      <nav class="social-links" aria-label="Social profiles"><a href="https://github.com/er-md-hafiz">GitHub <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/ermdhafiz/">LinkedIn <span aria-hidden="true">↗</span></a><a href="https://www.facebook.com/mohammad.hafeez.13/">Facebook <span aria-hidden="true">↗</span></a><a href="https://www.instagram.com/mohammad.hafeez.13/">Instagram <span aria-hidden="true">↗</span></a></nav></div>
+      <nav class="social-links" aria-label="Social profiles" data-i18n-aria-label="social.profiles"><a href="https://github.com/er-md-hafiz">GitHub <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/ermdhafiz/">LinkedIn <span aria-hidden="true">↗</span></a><a href="https://www.facebook.com/mohammad.hafeez.13/">Facebook <span aria-hidden="true">↗</span></a><a href="https://www.instagram.com/mohammad.hafeez.13/">Instagram <span aria-hidden="true">↗</span></a></nav></div>
     </section>
   </main>
 
-  <footer class="footer"><div class="container footer-inner"><span>© <span id="year">2026</span> Md Hafiz. Built with care and clean code.</span><span><a href="#home">Back to top ↑</a></span></div></footer>
-  <button class="back-top" id="backTop" type="button" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+  <footer class="footer"><div class="container footer-inner"><span><bdi dir="ltr">© <span id="year">2026</span> Md Hafiz.</bdi> <span data-i18n="built.with.care.and.clean.code">Built with care and clean code.</span></span><span><a href="#home"><span data-i18n="back.to.top">Back to top</span> <span aria-hidden="true">↑</span></a></span></div></footer>
+  <button class="back-top" id="backTop" type="button" aria-label="Back to top" data-i18n-aria-label="back.to.top"><i class="fa-solid fa-arrow-up"></i></button>
 
   <script>
     (() => {
       'use strict';
-      const root = document.documentElement;
-      const themeToggle = document.getElementById('themeToggle');
-      const themeIcon = document.getElementById('themeIcon');
       const menuToggle = document.getElementById('menuToggle');
       const navLinks = document.getElementById('navLinks');
       const backTop = document.getElementById('backTop');
       const year = document.getElementById('year');
 
-      const applyTheme = (theme) => {
-        root.setAttribute('data-theme', theme);
-        const dark = theme === 'dark';
-        themeIcon.className = dark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
-        themeToggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
-        try { localStorage.setItem('mdhafiz-theme', theme); } catch (_) { /* Storage may be unavailable. */ }
-      };
-      let preferred = 'dark';
-      try {
-        const stored = localStorage.getItem('mdhafiz-theme');
-        if (stored === 'dark' || stored === 'light') preferred = stored;
-      } catch (_) { /* Use the default theme. */ }
-      applyTheme(preferred);
-      themeToggle.addEventListener('click', () => applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
-
       const closeMenu = () => {
         navLinks.classList.remove('open');
         menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.setAttribute('aria-label', 'Open navigation');
         menuToggle.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
       };
       menuToggle.addEventListener('click', () => {
         const isOpen = navLinks.classList.toggle('open');
         menuToggle.setAttribute('aria-expanded', String(isOpen));
-        menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
         menuToggle.innerHTML = isOpen ? '<i class="fa-solid fa-xmark" aria-hidden="true"></i>' : '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
       });
       navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
@@ -662,7 +824,10 @@
         backTop.classList.toggle('visible', y > 520);
       };
       window.addEventListener('scroll', setScrollState, { passive: true });
-      backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      backTop.addEventListener('click', () => {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' });
+      });
 
       if ('IntersectionObserver' in window) {
         const revealObserver = new IntersectionObserver(entries => {
@@ -688,5 +853,6 @@
       setScrollState();
     })();
   </script>
+  <script type="module" src="./portfolio-i18n.js"></script>
 </body>
 </html>
