@@ -50,7 +50,7 @@ let request;
 const textBindings = [...document.querySelectorAll('[data-i18n]')].map(node => {
   const key = node.dataset.i18n;
   english.set(key, node.textContent.trim());
-  return { key, node, original: [...node.childNodes] };
+  return { key, node, original: [...node.childNodes], originalLanguage: node.getAttribute("lang") };
 });
 const attributeBindings = [];
 for (const attribute of ['aria-label', 'alt', 'title', 'placeholder', 'content']) {
@@ -107,9 +107,13 @@ function applyLanguage(code, catalog) {
   root.dir = direction;
   current = code;
   loadFont(code);
-  for (const { key, node, original } of textBindings) {
+  for (const { key, node, original, originalLanguage } of textBindings) {
     const value = catalog[key];
-    if (typeof value !== 'string' || !value.trim() || value === english.get(key)) {
+    const translated = typeof value === 'string' && value.trim();
+    if (code !== 'en' && !translated) node.lang = 'en';
+    else if (originalLanguage) node.lang = originalLanguage;
+    else node.removeAttribute('lang');
+    if (!translated || value === english.get(key)) {
       node.replaceChildren(...original);
     } else if (node.tagName === 'TITLE') {
       node.textContent = value;
@@ -128,6 +132,10 @@ function applyLanguage(code, catalog) {
   for (const { node, start, end, original } of dateBindings) {
     node.textContent = code === 'en' ? original : formatDate(start) + ' – ' +
       (end ? formatDate(end) : catalog.present || 'Present');
+  }
+  for (const date of document.querySelectorAll('[data-project-date]')) {
+    const fullDate = new Intl.DateTimeFormat(code, { dateStyle: 'medium', timeZone: 'UTC', calendar: 'gregory' });
+    date.textContent = fullDate.format(new Date(date.dateTime + 'T00:00:00Z'));
   }
   const selected = languageRows.find(row => row.code === code);
   display.lang = code;

@@ -446,6 +446,45 @@
     html[lang=am]{--font:"Noto Sans Ethiopic","Nyala",sans-serif;--mono:var(--font)}
     html[lang=ka]{--font:"Noto Sans Georgian","Sylfaen",sans-serif;--mono:var(--font)}
     html:is([lang=ur],[lang=ar],[lang=fa],[lang=he],[lang=hi],[lang=ne],[lang=sa],[lang=bn],[lang=as],[lang=pa],[lang=gu],[lang=or],[lang=ta],[lang=te],[lang=kn],[lang=ml],[lang=mr],[lang=zh-CN],[lang=zh-TW],[lang=ja],[lang=ko],[lang=th],[lang=km],[lang=my],[lang=am],[lang=ka]) :is(h1,h2,h3,.role,.project-type,.section-kicker,.eyebrow){letter-spacing:normal;line-height:1.35}
+
+    .projects-grid{grid-template-columns:minmax(0,1fr);gap:16px;align-items:stretch}
+    .project-group:not([hidden])+.project-group{margin-block-start:48px}
+    .project-group-header{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px;margin-block-end:18px}
+    .project-group-header h3{margin:0;font-size:clamp(1.35rem,2.2vw,2rem);letter-spacing:-.035em;line-height:1.25}
+    .project-group-header p,.project-stat-note{margin:.45rem 0 0;color:var(--muted);font-size:.86rem}
+    .project-stat-note{margin-block-start:14px}
+    .app-project-header{display:flex;gap:12px;align-items:center;margin-block-end:12px}
+    .app-project-header>div{min-inline-size:0}
+    .app-icon{inline-size:58px;block-size:58px;object-fit:contain;flex:none;border-radius:13px;background:var(--surface);border:1px solid var(--border)}
+    .project h4{margin:.12rem 0;font-size:1.19rem;line-height:1.3;letter-spacing:-.025em}
+    .project-platform{display:inline-block;padding:1px 6px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-size:.68rem;font-weight:700}
+    .project .project-type{display:block;font-size:.75rem;letter-spacing:0;text-transform:none}
+    .project .project-publisher,.project .project-release{font-size:.75rem;color:var(--muted);margin-block:.14rem .42rem}
+    .project-package{overflow-wrap:anywhere;font:500 .67rem var(--mono)}
+    .project ul.project-stats{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 10px}
+    .project-stats li{background:var(--accent-soft);border-radius:6px;padding:3px 7px;color:var(--text)}
+    .project-stats li::before{content:none}
+    .project-details{margin-block-start:10px;border-block-start:1px solid var(--border)}
+    .project-details summary{display:list-item;min-height:44px;padding-block:10px;color:var(--accent);font-size:.82rem;font-weight:800;cursor:pointer}
+    .project .project-detail-label{font-weight:800;color:var(--text);margin-block-start:8px}
+    .project-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-block:12px 3px}
+    .project-gallery a{display:block;min-inline-size:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface-2)}
+    .project-gallery img{display:block;width:100%;height:auto;aspect-ratio:3/5;object-fit:contain}
+    [aria-labelledby="project-sbcc"] .project-gallery img{aspect-ratio:2/1}
+    .salon-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+    #al-malaika-salon .project-gallery img{aspect-ratio:3/4}
+    .project-links .project-play{padding-inline:12px;border:1px solid var(--border);border-radius:10px;background:var(--accent-soft);text-decoration:none}
+    .project-links .project-play:hover{text-decoration:underline;border-color:var(--accent)}
+    .project-group[hidden]{display:none}
+    .project .project-release{margin-block-start:auto;padding-block-start:12px}
+    .education-card{display:flex;align-items:flex-start;gap:14px;margin:32px auto 0;max-width:930px;padding:18px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+    .education-card .skill-icon{flex:none}
+    .education-card h3,.education-card p{margin:0}
+    .education-card p,.education-card time{color:var(--muted);font-size:.84rem}
+    .education-card time{margin-inline-start:auto}
+    @media(min-width:600px){.projects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(min-width:1024px){.projects-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
+    @media(min-width:1440px){.projects-grid{gap:22px}}
   </style>
 </head>
 <body>
@@ -510,7 +549,7 @@
           <p class="hero-role" data-i18n="senior.android.developer.android.lead">Senior Android Developer <span aria-hidden="true">/</span> Android Lead</p>
           <p class="hero-copy" data-i18n="i.build.android.apps.with.kotlin.java">I build Android apps with Kotlin, Java and Jetpack Compose. My work spans high-traffic news products, in-car media for Android Automotive and offline-first healthcare tools.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#projects"><span data-i18n="explore.projects">Explore projects</span> <span aria-hidden="true">↓</span></a><a class="btn btn-ghost" href="https://github.com/er-md-hafiz/mdhafiz/blob/main/Md_Hafiz_Resume.pdf" data-i18n="open.r.sum.pdf">Open résumé · PDF</a>
+            <a class="btn btn-primary" href="#projects"><span data-i18n="explore.projects">Explore projects</span> <span aria-hidden="true">↓</span></a><a class="btn btn-ghost" href="./Md_Hafiz_Resume.pdf" download><span data-i18n="projects.resume.download">Download résumé · PDF</span></a>
             <a class="btn btn-ghost" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fer-md-hafiz.github.io%2Fmdhafiz%2Fprofile.html" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> <span data-i18n="share.portfolio">Share portfolio</span></a>
           </div>
           <div class="hero-facts" aria-label="Career highlights" data-i18n-aria-label="career.highlights">
@@ -521,7 +560,7 @@
           </div>
         </div>
         <figure class="hero-art">
-          <img src="img_md.jpg" width="1254" height="1254" alt="Portrait of Md Hafiz" fetchpriority="high" data-i18n-alt="portrait.of.md.hafiz">
+          <img src="img_md.jpg" srcset="./assets/portrait-480.webp 480w, ./assets/portrait-900.webp 900w" sizes="(max-width: 520px) calc(100vw - 34px), 480px" width="1254" height="1254" alt="Portrait of Md Hafiz" fetchpriority="high" data-i18n-alt="portrait.of.md.hafiz">
           <figcaption><strong data-i18n="senior.android.developer">Senior Android Developer</strong><span data-i18n="noida.india">Noida, India</span></figcaption>
         </figure>
       </div>
@@ -534,112 +573,169 @@
           <a class="text-link" href="https://www.linkedin.com/in/ermdhafiz/details/projects/"><span data-i18n="see.projects.on.linkedin">See projects on LinkedIn</span> <span aria-hidden="true">↗</span></a>
         </div>
         <div class="project-filters" role="group" aria-label="Filter projects" hidden data-i18n-aria-label="filter.projects">
-          <button type="button" aria-controls="project-grid" aria-pressed="true" data-filter="all" data-i18n="all.projects">All projects</button>
-          <button type="button" aria-controls="project-grid" aria-pressed="false" data-filter="News" data-i18n="news">News</button>
-          <button type="button" aria-controls="project-grid" aria-pressed="false" data-filter="Automotive" data-i18n="automotive">Automotive</button>
-          <button type="button" aria-controls="project-grid" aria-pressed="false" data-filter="Personal &amp; lifestyle" data-i18n="personal.lifestyle">Personal &amp; lifestyle</button>
-          <button type="button" aria-controls="project-grid" aria-pressed="false" data-filter="Health &amp; community" data-i18n="health.community">Health &amp; community</button>
+          <button type="button" aria-controls="live-project-grid project-grid" aria-pressed="true" data-filter="all"><span data-i18n="all.projects">All projects</span></button>
+          <button type="button" aria-controls="live-project-grid project-grid" aria-pressed="false" data-filter="health"><span data-i18n="projects.category.health">Healthcare &amp; Social Impact</span></button>
+          <button type="button" aria-controls="live-project-grid project-grid" aria-pressed="false" data-filter="education"><span data-i18n="projects.category.education">Education &amp; Entrepreneurship</span></button>
+          <button type="button" aria-controls="live-project-grid project-grid" aria-pressed="false" data-filter="business"><span data-i18n="projects.category.business">Business &amp; Lifestyle Applications</span></button>
+          <button type="button" aria-controls="live-project-grid project-grid" aria-pressed="false" data-filter="media"><span data-i18n="projects.category.media">Media &amp; Digital Platforms</span></button>
+          <button type="button" aria-controls="live-project-grid project-grid" aria-pressed="false" data-filter="automotive"><span data-i18n="projects.category.automotive">Automotive &amp; Android Automotive OS</span></button>
+          <button type="button" aria-controls="live-project-grid project-grid" aria-pressed="false" data-filter="personal"><span data-i18n="projects.category.personal">Personal Projects</span></button>
         </div>
-        <div class="projects-grid" id="project-grid">
-          <article class="project featured-project" data-category="News">
-            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-newspaper"></i></span><span class="project-type" data-i18n="news">News</span></div>
-            <h3>Loksatta (लोकसत्ता)</h3>
-            <p class="project-period" data-start="2021-07">Jul 2021 – Present</p>
-            <p data-i18n="marathi.news.live.tv.and.subscriptions.built">Marathi news, live TV and subscriptions. Built offline news caching with Room and WorkManager, added picture-in-picture playback, and reduced app size using R8 and WebP.</p>
-            <div class="chips"><span class="chip">Jetpack Compose</span><span class="chip">Room</span><span class="chip">R8</span></div>
-            <div class="project-links"><a href="https://play.google.com/store/apps/details?id=com.loksatta.android" aria-label="Google Play for Loksatta (लोकसत्ता)" data-i18n-aria-label="google.play.for.loksatta">Google Play <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="project featured-project" data-category="Automotive">
-            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-car-side"></i></span><span class="project-type" data-i18n="automotive">Automotive</span></div>
-            <h3>Indian Express Car App</h3>
-            <p class="project-period" data-start="2025-01">Jan 2025 – Present</p>
-            <p data-i18n="in.car.news.podcasts.and.short.videos">In-car news podcasts and short videos for Android Automotive OS. Worked on podcast streaming, background playback, playback controls and layouts for infotainment displays.</p>
-            <div class="chips"><span class="chip">Android Automotive OS</span><span class="chip">Media3</span><span class="chip">ExoPlayer</span></div>
-            <div class="project-links"><a href="https://indianexpress.com/" aria-label="The Indian Express for Indian Express Car App" data-i18n-aria-label="the.indian.express.for.indian.express.car">The Indian Express <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="project featured-project" data-category="Personal &amp; lifestyle">
-            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-compass"></i></span><span class="project-type" data-i18n="personal.lifestyle">Personal &amp; lifestyle</span></div>
-            <h3>Islamic Unity</h3>
-            <p class="project-period" data-start="2025-08">Aug 2025 – Present</p>
-            <p data-i18n="a.multilingual.companion.with.location.based.prayer">A multilingual companion with location-based prayer times, Athan reminders, Qibla direction, a Hijri calendar and a Tasbih counter. Integrated prayer-time APIs and location fallbacks.</p>
-            <div class="chips"><span class="chip">Kotlin</span><span class="chip">MVVM</span><span class="chip">Hilt</span></div>
-            <div class="project-links"><a href="https://play.google.com/store/apps/details?id=com.islamicunity.android" aria-label="Google Play for Islamic Unity" data-i18n-aria-label="google.play.for.islamic.unity">Google Play <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="project" data-category="Personal &amp; lifestyle">
-            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-scissors"></i></span><span class="project-type" data-i18n="personal.lifestyle">Personal &amp; lifestyle</span></div>
-            <h3>OSMO Modern Salon</h3>
-            <p class="project-period" data-start="2026-10">Oct 2026 – Present</p>
-            <p data-i18n="an.android.app.for.discovering.grooming.spa">An Android app for discovering grooming, spa and skincare services, booking appointments, requesting home visits and exploring wedding packages.</p>
-            <div class="chips"><span class="chip">Android</span><span class="chip">Kotlin</span></div>
-            <div class="project-links"><a href="https://play.google.com/store/apps/details?id=com.osmo.android" aria-label="Google Play for OSMO Modern Salon" data-i18n-aria-label="google.play.for.osmo.modern.salon">Google Play <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="project" data-category="News">
-            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-newspaper"></i></span><span class="project-type" data-i18n="news">News</span></div>
-            <h3>The Indian Express</h3>
-            <p class="project-period" data-start="2021-09">Sep 2021 – Present</p>
-            <p data-i18n="worked.on.news.feeds.subscriptions.deep.links">Worked on news feeds, subscriptions, deep links and notifications. Supported production releases and diagnosed crashes and ANRs with Firebase and engagement data.</p>
-            <div class="chips"><span class="chip">Kotlin</span><span class="chip">Firebase</span><span class="chip">MoEngage</span></div>
-            <div class="project-links"><a href="https://play.google.com/store/apps/details?id=com.indianexpress.android" aria-label="Google Play for The Indian Express" data-i18n-aria-label="google.play.for.the.indian.express">Google Play <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="project" data-category="News">
-            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-language"></i></span><span class="project-type" data-i18n="news">News</span></div>
-            <h3>Indian Express Malayalam</h3>
-            <p class="project-period" data-start="2025-03">Mar 2025 – Present</p>
-            <p data-i18n="developed.malayalam.news.feeds.article.lists.and">Developed Malayalam news feeds, article lists and navigation. Integrated REST APIs and analytics and supported testing, debugging and production releases.</p>
-            <div class="chips"><span class="chip">Kotlin</span><span class="chip">Java</span><span class="chip">REST APIs</span></div>
-            <div class="project-links"><a href="https://play.google.com/store/apps/details?id=com.iemalayalam.android" aria-label="Google Play for Indian Express Malayalam" data-i18n-aria-label="google.play.for.indian.express.malayalam">Google Play <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="project" data-category="News">
-            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-language"></i></span><span class="project-type" data-i18n="news">News</span></div>
-            <h3>Indian Express Tamil</h3>
-            <p data-i18n="built.tamil.news.feeds.breaking.updates.bookmarks">Built Tamil news feeds, breaking updates, bookmarks and multimedia features. Worked on localized UI, REST APIs, push notifications and crash reporting.</p>
-            <div class="chips"><span class="chip">Kotlin</span><span class="chip">Retrofit</span><span class="chip" data-i18n="data.binding">Data Binding</span></div>
-            <div class="project-links"><a href="https://play.google.com/store/apps/details?id=com.ietamil.android" aria-label="Google Play for Indian Express Tamil" data-i18n-aria-label="google.play.for.indian.express.tamil">Google Play <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="project" data-category="News">
-            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-chart-line"></i></span><span class="project-type" data-i18n="news">News</span></div>
-            <h3>Financial Express</h3>
-            <p data-i18n="developed.business.news.features.for.browsing.articles">Developed business news features for browsing articles, bookmarking and notifications. Worked on API integration, playback, analytics and stability across Android devices.</p>
-            <div class="chips"><span class="chip">Kotlin</span><span class="chip">MVVM</span><span class="chip">Crashlytics</span></div>
-            <div class="project-links"><a href="https://play.google.com/store/apps/details?id=com.financialexpress.android" aria-label="Google Play for Financial Express" data-i18n-aria-label="google.play.for.financial.express">Google Play <span aria-hidden="true">↗</span></a><a href="https://www.financialexpress.com/" aria-label="Website for Financial Express" data-i18n-aria-label="website.for.financial.express"><span data-i18n="website">Website</span> <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="project" data-category="News">
-            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-language"></i></span><span class="project-type" data-i18n="news">News</span></div>
-            <h3>Jansatta</h3>
-            <p class="project-period" data-end="2023-02" data-start="2021-12">Dec 2021 – Feb 2023</p>
-            <p data-i18n="developed.hindi.news.sections.article.views.bookmarks">Developed Hindi news sections, article views, bookmarks and offline access. Integrated multimedia, push notifications and analytics.</p>
-            <div class="chips"><span class="chip">Kotlin</span><span class="chip">Retrofit</span><span class="chip">Firebase</span></div>
-            <div class="project-links"><a href="https://www.jansatta.com/" aria-label="Website for Jansatta" data-i18n-aria-label="website.for.jansatta"><span data-i18n="website">Website</span> <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="project" data-category="Health &amp; community">
-            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-kit-medical"></i></span><span class="project-type" data-i18n="health.community">Health &amp; community</span></div>
-            <h3>Vishwaas &amp; ASHA Toolkits</h3>
-            <p data-i18n="offline.first.android.tools.for.healthcare.field">Offline-first Android tools for healthcare field workers. Implemented workflows around local storage, dynamic forms and data sync in low-connectivity settings.</p>
-            <div class="chips"><span class="chip" data-i18n="offline.first">Offline-first</span><span class="chip" data-i18n="local.storage">Local storage</span><span class="chip" data-i18n="data.sync">Data sync</span></div>
-          </article>
-          <article class="project" data-category="Health &amp; community">
-            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-book-medical"></i></span><span class="project-type" data-i18n="health.community">Health &amp; community</span></div>
-            <h3>TB &amp; Pneumonia StoryTeller</h3>
-            <p data-i18n="android.apps.for.community.health.education.the">Android apps for community health education. The pneumonia app uses interactive stories and before-and-after assessments. Supported UI, media integration, testing and releases.</p>
-            <div class="chips"><span class="chip">Android SDK</span><span class="chip" data-i18n="multimedia">Multimedia</span><span class="chip" data-i18n="api.integration">API integration</span></div>
-            <div class="project-links"><a href="https://play.google.com/store/apps/details?id=com.zmq.storyteller.tb" aria-label="TB on Google Play for TB &amp; Pneumonia StoryTeller" data-i18n-aria-label="tb.on.google.play.for.tb.pneumonia"><span data-i18n="tb.on.google.play">TB on Google Play</span> <span aria-hidden="true">↗</span></a><a href="https://play.google.com/store/apps/details?id=com.zmq.storyteller.pneumonia" aria-label="Pneumonia on Google Play for TB &amp; Pneumonia StoryTeller" data-i18n-aria-label="pneumonia.on.google.play.for.tb.pneumonia"><span data-i18n="pneumonia.on.google.play">Pneumonia on Google Play</span> <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="project" data-category="Health &amp; community">
-            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-headphones"></i></span><span class="project-type" data-i18n="health.community">Health &amp; community</span></div>
-            <h3>Your Story Teller</h3>
-            <p data-i18n="illustrated.stories.and.multilingual.audio.from.grassroots">Illustrated stories and multilingual audio from grassroots communities. Worked on streaming, offline playback, discovery and notifications.</p>
-            <div class="chips"><span class="chip">Java</span><span class="chip">ExoPlayer</span><span class="chip">FCM</span></div>
-            <div class="project-links"><a href="https://play.google.com/store/apps/details?id=com.yourStoryTeller.Zmq" aria-label="Google Play for Your Story Teller" data-i18n-aria-label="google.play.for.your.story.teller">Google Play <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="project" data-category="Health &amp; community">
-            <div class="project-top"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-comments"></i></span><span class="project-type" data-i18n="health.community">Health &amp; community</span></div>
-            <h3>SBCC</h3>
-            <p class="project-period" data-end="2019-11" data-start="2019-02">Feb 2019 – Nov 2019</p>
-            <p data-i18n="a.multilingual.social.and.behaviour.change.app">A multilingual social and behaviour change app covering health, nutrition and sanitation. Built multimedia lessons, quizzes and offline access.</p>
-            <div class="chips"><span class="chip">Kotlin</span><span class="chip">Room</span><span class="chip">ExoPlayer</span></div>
-            <div class="project-links"><a href="https://play.google.com/store/apps/details?id=com.zmq.uni.sbcc" aria-label="Google Play for SBCC" data-i18n-aria-label="google.play.for.sbcc">Google Play <span aria-hidden="true">↗</span></a></div>
-          </article>
-        </div>
+        <section class="project-group live-apps" id="live-apps" aria-labelledby="live-apps-title" data-project-group>
+          <div class="project-group-header">
+            <div><h3 data-i18n="projects.live.title" id="live-apps-title">Live Android Applications</h3><p data-i18n="projects.live.subtitle">Android applications and digital solutions I have contributed to during my professional journey.</p></div>
+            <a class="text-link" href="https://play.google.com/store/apps/dev?id=9107756890517465249" target="_blank" rel="noopener noreferrer"><span data-i18n="projects.zmq.more">More Applications by ZMQ</span> <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="projects-grid" id="live-project-grid">
+            <article class="project app-project" data-category="health" aria-labelledby="project-your-story-teller">
+              <div class="app-project-header"><img class="app-icon" src="./assets/projects/your-story-teller/icon.webp" width="64" height="64" loading="lazy" decoding="async" alt=""><div><span data-i18n="projects.android.app" class="project-platform">Android Application</span><h4 id="project-your-story-teller">Your Story Teller</h4><span data-i18n="projects.category.health" class="project-type">Healthcare &amp; Social Impact</span></div></div>
+              <p class="project-publisher">ZMQ <span aria-hidden="true">·</span> <bdi class="project-package">com.yourStoryTeller.Zmq</bdi></p>
+              <ul class="project-stats"><li><bdi>10K+</bdi> <span data-i18n="projects.downloads">downloads</span></li><li><bdi>172</bdi> <span data-i18n="projects.reviews">reviews</span></li></ul>
+
+              <p data-i18n="projects.your-story-teller.overview">Illustrated stories from grassroots communities, with audio narration and content in local languages.</p>
+              <details class="project-details"><summary><span data-i18n="projects.app.details">App details and screenshots</span></summary>
+                <p class="project-detail-label"><span data-i18n="projects.contributions">My technical contributions</span></p><p data-i18n="projects.your-story-teller.contribution">Contributed to Android audio streaming, offline playback, story discovery and notifications.</p>
+                <p class="project-detail-label"><span data-i18n="projects.stack">Technology stack</span></p><div class="chips"><span class="chip">Java</span><span class="chip">ExoPlayer</span><span class="chip">FCM</span></div>
+                <div class="project-gallery"><a href="./assets/projects/your-story-teller/screen-1.webp" target="_blank" rel="noopener noreferrer"><img src="./assets/projects/your-story-teller/screen-1.webp" loading="lazy" decoding="async" alt="Your Story Teller opening screen with illustrated community stories" lang="en"></a><a href="./assets/projects/your-story-teller/screen-2.webp" target="_blank" rel="noopener noreferrer"><img src="./assets/projects/your-story-teller/screen-2.webp" loading="lazy" decoding="async" alt="Your Story Teller illustrated story index" lang="en"></a></div>
+              </details>
+              <div class="project-links"><a class="project-play" href="https://play.google.com/store/apps/details?id=com.yourStoryTeller.Zmq" target="_blank" rel="noopener noreferrer" aria-labelledby="project-your-story-teller-play project-your-story-teller"><span data-i18n="projects.play.view" id="project-your-story-teller-play">View on Google Play</span> <span aria-hidden="true">↗</span></a></div>
+            </article>
+            <article class="project app-project" data-category="health" aria-labelledby="project-tb-storyteller">
+              <div class="app-project-header"><img class="app-icon" src="./assets/projects/tb-storyteller/icon.webp" width="64" height="64" loading="lazy" decoding="async" alt=""><div><span data-i18n="projects.android.app" class="project-platform">Android Application</span><h4 id="project-tb-storyteller">TB StoryTeller</h4><span data-i18n="projects.category.health" class="project-type">Healthcare &amp; Social Impact</span></div></div>
+              <p class="project-publisher">ZMQ <span aria-hidden="true">·</span> <bdi class="project-package">com.zmq.storyteller.tb</bdi></p>
+              <ul class="project-stats"><li><bdi>1K+</bdi> <span data-i18n="projects.downloads">downloads</span></li><li><bdi>11</bdi> <span data-i18n="projects.reviews">reviews</span></li></ul>
+
+              <p data-i18n="projects.tb-storyteller.overview">Talking comics for community education on tuberculosis symptoms, common myths, diagnosis, treatment and adherence.</p>
+              <details class="project-details"><summary><span data-i18n="projects.app.details">App details and screenshots</span></summary>
+                <p class="project-detail-label"><span data-i18n="projects.contributions">My technical contributions</span></p><p data-i18n="projects.tb-storyteller.contribution">Helped release the Android app as part of ZMQ’s healthcare storytelling work.</p>
+                <p class="project-detail-label"><span data-i18n="projects.stack">Technology stack</span></p><div class="chips"><span class="chip">Android SDK</span></div>
+                <div class="project-gallery"><a href="./assets/projects/tb-storyteller/screen-1.webp" target="_blank" rel="noopener noreferrer"><img src="./assets/projects/tb-storyteller/screen-1.webp" loading="lazy" decoding="async" alt="TB StoryTeller illustrated introduction" lang="en"></a><a href="./assets/projects/tb-storyteller/screen-2.webp" target="_blank" rel="noopener noreferrer"><img src="./assets/projects/tb-storyteller/screen-2.webp" loading="lazy" decoding="async" alt="TB StoryTeller menu with Stories and About Us" lang="en"></a></div>
+              </details>
+              <div class="project-links"><a class="project-play" href="https://play.google.com/store/apps/details?id=com.zmq.storyteller.tb" target="_blank" rel="noopener noreferrer" aria-labelledby="project-tb-storyteller-play project-tb-storyteller"><span data-i18n="projects.play.view" id="project-tb-storyteller-play">View on Google Play</span> <span aria-hidden="true">↗</span></a></div>
+            </article>
+            <article class="project app-project" data-category="health" aria-labelledby="project-pneumonia-storyteller">
+              <div class="app-project-header"><img class="app-icon" src="./assets/projects/pneumonia-storyteller/icon.webp" width="64" height="64" loading="lazy" decoding="async" alt=""><div><span data-i18n="projects.android.app" class="project-platform">Android Application</span><h4 id="project-pneumonia-storyteller">Pneumonia StoryTeller</h4><span data-i18n="projects.category.health" class="project-type">Healthcare &amp; Social Impact</span></div></div>
+              <p class="project-publisher">ZMQ <span aria-hidden="true">·</span> <bdi class="project-package">com.zmq.storyteller.pneumonia</bdi></p>
+              <ul class="project-stats"><li><bdi>100+</bdi> <span data-i18n="projects.downloads">downloads</span></li></ul>
+
+              <p data-i18n="projects.pneumonia-storyteller.overview">Interactive digital stories and assessments before and after each activity help communities learn about childhood pneumonia prevention, protection and care.</p>
+              <details class="project-details"><summary><span data-i18n="projects.app.details">App details and screenshots</span></summary>
+                <p class="project-detail-label"><span data-i18n="projects.contributions">My technical contributions</span></p><p data-i18n="projects.pneumonia-storyteller.contribution">Contributed to the Android interface, media integration, testing and release support.</p>
+                <p class="project-detail-label"><span data-i18n="projects.stack">Technology stack</span></p><div class="chips"><span class="chip">Android SDK</span></div>
+                <div class="project-gallery"><a href="./assets/projects/pneumonia-storyteller/screen-1.webp" target="_blank" rel="noopener noreferrer"><img src="./assets/projects/pneumonia-storyteller/screen-1.webp" loading="lazy" decoding="async" alt="Pneumonia StoryTeller childhood pneumonia story library" lang="en"></a><a href="./assets/projects/pneumonia-storyteller/screen-2.webp" target="_blank" rel="noopener noreferrer"><img src="./assets/projects/pneumonia-storyteller/screen-2.webp" loading="lazy" decoding="async" alt="Pneumonia StoryTeller illustrated story screen" lang="en"></a></div>
+              </details>
+              <div class="project-links"><a class="project-play" href="https://play.google.com/store/apps/details?id=com.zmq.storyteller.pneumonia" target="_blank" rel="noopener noreferrer" aria-labelledby="project-pneumonia-storyteller-play project-pneumonia-storyteller"><span data-i18n="projects.play.view" id="project-pneumonia-storyteller-play">View on Google Play</span> <span aria-hidden="true">↗</span></a></div>
+            </article>
+            <article class="project app-project" data-category="health" aria-labelledby="project-sbcc">
+              <div class="app-project-header"><img class="app-icon" src="./assets/projects/sbcc/icon.webp" width="64" height="64" loading="lazy" decoding="async" alt=""><div><span data-i18n="projects.android.app" class="project-platform">Android Application</span><h4 id="project-sbcc">SBCC</h4><span data-i18n="projects.category.health" class="project-type">Healthcare &amp; Social Impact</span></div></div>
+              <p class="project-publisher">ZMQ <span aria-hidden="true">·</span> <bdi class="project-package">com.zmq.uni.sbcc</bdi></p>
+              <ul class="project-stats"><li><bdi>100+</bdi> <span data-i18n="projects.downloads">downloads</span></li></ul>
+              <p class="project-period" data-end="2019-11" data-start="2019-02">Feb 2019 – Nov 2019</p>
+              <p data-i18n="projects.sbcc.overview">An interactive toolkit with graphics, audio and video for pneumonia awareness, education and counselling.</p>
+              <details class="project-details"><summary><span data-i18n="projects.app.details">App details and screenshots</span></summary>
+                <p class="project-detail-label"><span data-i18n="projects.contributions">My technical contributions</span></p><p data-i18n="projects.sbcc.contribution">Worked on multilingual multimedia learning, quizzes and offline access.</p>
+                <p class="project-detail-label"><span data-i18n="projects.stack">Technology stack</span></p><div class="chips"><span class="chip">Kotlin</span><span class="chip">Room</span><span class="chip">ExoPlayer</span></div>
+                <div class="project-gallery"><a href="./assets/projects/sbcc/screen-1.webp" target="_blank" rel="noopener noreferrer"><img src="./assets/projects/sbcc/screen-1.webp" loading="lazy" decoding="async" alt="SBCC pneumonia awareness toolkit opening screen" lang="en"></a><a href="./assets/projects/sbcc/screen-2.webp" target="_blank" rel="noopener noreferrer"><img src="./assets/projects/sbcc/screen-2.webp" loading="lazy" decoding="async" alt="SBCC toolkit welcome form" lang="en"></a></div>
+              </details>
+              <div class="project-links"><a class="project-play" href="https://play.google.com/store/apps/details?id=com.zmq.uni.sbcc" target="_blank" rel="noopener noreferrer" aria-labelledby="project-sbcc-play project-sbcc"><span data-i18n="projects.play.view" id="project-sbcc-play">View on Google Play</span> <span aria-hidden="true">↗</span></a></div>
+            </article>
+            <article class="project app-project" data-category="education" aria-labelledby="project-entrepreneurship">
+              <div class="app-project-header"><img class="app-icon" src="./assets/projects/entrepreneurship/icon.webp" width="64" height="64" loading="lazy" decoding="async" alt=""><div><span data-i18n="projects.android.app" class="project-platform">Android Application</span><h4 id="project-entrepreneurship">Entrepreneurship Training</h4><span data-i18n="projects.category.education" class="project-type">Education &amp; Entrepreneurship</span></div></div>
+              <p class="project-publisher">ZMQ <span aria-hidden="true">·</span> <bdi class="project-package">com.zmq.shglearningtoolkit</bdi></p>
+              <ul class="project-stats"><li><bdi>100+</bdi> <span data-i18n="projects.downloads">downloads</span></li><li><bdi>5</bdi> <span data-i18n="projects.reviews">reviews</span></li></ul>
+
+              <p data-i18n="projects.entrepreneurship.overview">A training toolkit for women in rural self-help groups. Six entrepreneurship modules combine digital stories and assessments, with facilitator, trainee and guest modes.</p>
+              <details class="project-details"><summary><span data-i18n="projects.app.details">App details and screenshots</span></summary>
+                <div class="project-gallery"><a href="./assets/projects/entrepreneurship/screen-1.webp" target="_blank" rel="noopener noreferrer"><img src="./assets/projects/entrepreneurship/screen-1.webp" loading="lazy" decoding="async" alt="Entrepreneurship Training facilitator menu" lang="en"></a><a href="./assets/projects/entrepreneurship/screen-2.webp" target="_blank" rel="noopener noreferrer"><img src="./assets/projects/entrepreneurship/screen-2.webp" loading="lazy" decoding="async" alt="Entrepreneurship Training module test menu" lang="en"></a></div>
+              </details>
+              <div class="project-links"><a class="project-play" href="https://play.google.com/store/apps/details?id=com.zmq.shglearningtoolkit" target="_blank" rel="noopener noreferrer" aria-labelledby="project-entrepreneurship-play project-entrepreneurship"><span data-i18n="projects.play.view" id="project-entrepreneurship-play">View on Google Play</span> <span aria-hidden="true">↗</span></a></div>
+            </article>
+          </div>
+          <p class="project-stat-note"><span data-i18n="projects.stats.snapshot">Google Play figures checked on</span> <time datetime="2026-12-14" data-project-date>14 Dec 2026</time> <span aria-hidden="true">·</span> <span data-i18n="projects.stats.region">India storefront</span></p>
+        </section>
+        <section class="project-group" aria-labelledby="portfolio-projects-title" data-project-group>
+          <div class="project-group-header"><h3 data-i18n="projects.other" id="portfolio-projects-title">Other Android projects</h3></div>
+          <div class="projects-grid" id="project-grid">
+            <article class="project app-project" id="al-malaika-salon" data-category="business" aria-labelledby="project-al-malaika">
+              <div class="app-project-header"><img class="app-icon" src="./assets/projects/al-malaika/icon.webp" width="64" height="64" loading="lazy" decoding="async" alt=""><div><span data-i18n="projects.android.app" class="project-platform">Android Application</span><h4 id="project-al-malaika">Al-Malaika Salon App</h4><span data-i18n="projects.category.business" class="project-type">Business &amp; Lifestyle Applications</span></div></div>
+              <p class="project-publisher"><bdi class="project-package">com.almalika.salon</bdi></p>
+              <p data-i18n="projects.salon.overview">Android app for salon and beauty services. Customers can browse services and send appointment or home-service requests through WhatsApp. Salon content and navigation are driven by remote configuration.</p>
+              <details class="project-details"><summary><span data-i18n="projects.app.details">App details and screenshots</span></summary>
+                <p class="project-detail-label"><span data-i18n="projects.contributions">My technical contributions</span></p>
+                <p data-i18n="projects.salon.contribution">Implemented configuration-driven Compose screens and menu ordering. Built offline configuration loading with Room and a bundled fallback. Integrated Firebase sign-in and user profiles, and developed WhatsApp handoff for booking requests.</p>
+                <p class="project-detail-label"><span data-i18n="projects.stack">Technology stack</span></p><div class="chips"><span class="chip">Kotlin</span><span class="chip">Jetpack Compose</span><span class="chip">Material 3</span><span class="chip">Hilt</span><span class="chip">Retrofit</span><span class="chip">Room</span><span class="chip">WorkManager</span><span class="chip">Firebase</span></div>
+                <div class="project-gallery salon-gallery"><a href="./assets/projects/al-malaika/screen-1.webp" target="_blank" rel="noopener noreferrer"><img src="./assets/projects/al-malaika/screen-1.webp" width="480" height="659" loading="lazy" decoding="async" alt="Al-Malaika Salon home screen with the service carousel and quick actions" data-i18n-alt="projects.salon.screenshot.home"></a><a href="./assets/projects/al-malaika/screen-2.webp" target="_blank" rel="noopener noreferrer"><img src="./assets/projects/al-malaika/screen-2.webp" width="480" height="659" loading="lazy" decoding="async" alt="Al-Malaika Salon service categories and appointment buttons" data-i18n-alt="projects.salon.screenshot.services"></a><a href="./assets/projects/al-malaika/screen-3.webp" target="_blank" rel="noopener noreferrer"><img src="./assets/projects/al-malaika/screen-3.webp" width="480" height="659" loading="lazy" decoding="async" alt="Al-Malaika Salon appointment request form" data-i18n-alt="projects.salon.screenshot.booking"></a></div>
+              </details>
+              <p class="project-release"><span data-i18n="projects.no.public.listing">Public Google Play listing unavailable</span></p>
+            </article>
+            <article class="project featured-project" data-category="media" aria-labelledby="project-loksatta">
+              <div class="app-project-header"><img class="app-icon" src="./assets/projects/loksatta/icon.webp" width="64" height="64" loading="lazy" decoding="async" alt=""><div><span data-i18n="projects.android.app" class="project-platform">Android Application</span><h4 id="project-loksatta">Loksatta Marathi News + Epaper</h4><span data-i18n="projects.category.media" class="project-type">Media &amp; Digital Platforms</span></div></div>
+              <p class="project-period" data-start="2021-07">Jul 2021 – Present</p>
+              <p data-i18n="marathi.news.live.tv.and.subscriptions.built">Marathi news, live TV and subscriptions. Built offline news caching with Room and WorkManager, added picture-in-picture playback, and reduced app size using R8 and WebP.</p>
+              <div class="chips"><span class="chip">Jetpack Compose</span><span class="chip">Room</span><span class="chip">R8</span></div>
+              <div class="project-links"><a class="project-play" href="https://play.google.com/store/apps/details?id=com.loksatta.android" target="_blank" rel="noopener noreferrer" aria-labelledby="project-loksatta-play project-loksatta"><span data-i18n="projects.play.view" id="project-loksatta-play">View on Google Play</span> <span aria-hidden="true">↗</span></a></div>
+            </article>
+            <article class="project featured-project" data-category="automotive" aria-labelledby="project-ie-car">
+              <div class="app-project-header"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-car-side"></i></span><div><span data-i18n="projects.android.app" class="project-platform">Android Application</span><h4 id="project-ie-car">Indian Express Car App</h4><span data-i18n="projects.category.automotive" class="project-type">Automotive &amp; Android Automotive OS</span></div></div>
+              <p class="project-period" data-start="2025-01">Jan 2025 – Present</p>
+              <p data-i18n="in.car.news.podcasts.and.short.videos">In-car news podcasts and short videos for Android Automotive OS. Worked on podcast streaming, background playback, playback controls and layouts for infotainment displays.</p>
+              <div class="chips"><span class="chip">Android Automotive OS</span><span class="chip">Media3</span><span class="chip">ExoPlayer</span></div>
+              <div class="project-links"><a href="https://indianexpress.com/" aria-label="The Indian Express for Indian Express Car App" data-i18n-aria-label="the.indian.express.for.indian.express.car">The Indian Express <span aria-hidden="true">↗</span></a></div>
+            </article>
+            <article class="project featured-project" data-category="personal" aria-labelledby="project-islamic-unity">
+              <div class="app-project-header"><img class="app-icon" src="./assets/projects/islamic-unity/icon.webp" width="64" height="64" loading="lazy" decoding="async" alt=""><div><span data-i18n="projects.android.app" class="project-platform">Android Application</span><h4 id="project-islamic-unity">Islamic Unity</h4><span data-i18n="projects.category.personal" class="project-type">Personal Projects</span></div></div>
+              <p class="project-period" data-start="2025-08">Aug 2025 – Present</p>
+              <p data-i18n="a.multilingual.companion.with.location.based.prayer">A multilingual companion with location-based prayer times, Athan reminders, Qibla direction, a Hijri calendar and a Tasbih counter. Integrated prayer-time APIs and location fallbacks.</p>
+              <div class="chips"><span class="chip">Kotlin</span><span class="chip">MVVM</span><span class="chip">Hilt</span></div>
+              <div class="project-links"><a class="project-play" href="https://play.google.com/store/apps/details?id=com.islamicunity.android" target="_blank" rel="noopener noreferrer" aria-labelledby="project-islamic-unity-play project-islamic-unity"><span data-i18n="projects.play.view" id="project-islamic-unity-play">View on Google Play</span> <span aria-hidden="true">↗</span></a></div>
+            </article>
+            <article class="project" data-category="business" aria-labelledby="project-osmo">
+              <div class="app-project-header"><img class="app-icon" src="./assets/projects/osmo/icon.webp" width="64" height="64" loading="lazy" decoding="async" alt=""><div><span data-i18n="projects.android.app" class="project-platform">Android Application</span><h4 id="project-osmo">OSMO Modern Salon</h4><span data-i18n="projects.category.business" class="project-type">Business &amp; Lifestyle Applications</span></div></div>
+              <p class="project-period" data-start="2026-10">Oct 2026 – Present</p>
+              <p data-i18n="an.android.app.for.discovering.grooming.spa">An Android app for discovering grooming, spa and skincare services, booking appointments, requesting home visits and exploring wedding packages.</p>
+              <div class="chips"><span class="chip">Android</span><span class="chip">Kotlin</span></div>
+              <div class="project-links"><a class="project-play" href="https://play.google.com/store/apps/details?id=com.osmo.android" target="_blank" rel="noopener noreferrer" aria-labelledby="project-osmo-play project-osmo"><span data-i18n="projects.play.view" id="project-osmo-play">View on Google Play</span> <span aria-hidden="true">↗</span></a></div>
+            </article>
+            <article class="project" data-category="media" aria-labelledby="project-indian-express">
+              <div class="app-project-header"><img class="app-icon" src="./assets/projects/indian-express/icon.webp" width="64" height="64" loading="lazy" decoding="async" alt=""><div><span data-i18n="projects.android.app" class="project-platform">Android Application</span><h4 id="project-indian-express">Indian Express: News &amp; Epapers</h4><span data-i18n="projects.category.media" class="project-type">Media &amp; Digital Platforms</span></div></div>
+              <p class="project-period" data-start="2021-09">Sep 2021 – Present</p>
+              <p data-i18n="worked.on.news.feeds.subscriptions.deep.links">Worked on news feeds, subscriptions, deep links and notifications. Supported production releases and diagnosed crashes and ANRs with Firebase and engagement data.</p>
+              <div class="chips"><span class="chip">Kotlin</span><span class="chip">Firebase</span><span class="chip">MoEngage</span></div>
+              <div class="project-links"><a class="project-play" href="https://play.google.com/store/apps/details?id=com.indianexpress.android" target="_blank" rel="noopener noreferrer" aria-labelledby="project-indian-express-play project-indian-express"><span data-i18n="projects.play.view" id="project-indian-express-play">View on Google Play</span> <span aria-hidden="true">↗</span></a></div>
+            </article>
+            <article class="project" data-category="media" aria-labelledby="project-ie-malayalam">
+              <div class="app-project-header"><img class="app-icon" src="./assets/projects/ie-malayalam/icon.webp" width="64" height="64" loading="lazy" decoding="async" alt=""><div><span data-i18n="projects.android.app" class="project-platform">Android Application</span><h4 id="project-ie-malayalam">Indian Express Malayalam</h4><span data-i18n="projects.category.media" class="project-type">Media &amp; Digital Platforms</span></div></div>
+              <p class="project-period" data-start="2025-03">Mar 2025 – Present</p>
+              <p data-i18n="developed.malayalam.news.feeds.article.lists.and">Developed Malayalam news feeds, article lists and navigation. Integrated REST APIs and analytics and supported testing, debugging and production releases.</p>
+              <div class="chips"><span class="chip">Kotlin</span><span class="chip">Java</span><span class="chip">REST APIs</span></div>
+              <div class="project-links"><a class="project-play" href="https://play.google.com/store/apps/details?id=com.iemalayalam.android" target="_blank" rel="noopener noreferrer" aria-labelledby="project-ie-malayalam-play project-ie-malayalam"><span data-i18n="projects.play.view" id="project-ie-malayalam-play">View on Google Play</span> <span aria-hidden="true">↗</span></a></div>
+            </article>
+            <article class="project" data-category="media" aria-labelledby="project-ie-tamil">
+              <div class="app-project-header"><img class="app-icon" src="./assets/projects/ie-tamil/icon.webp" width="64" height="64" loading="lazy" decoding="async" alt=""><div><span data-i18n="projects.android.app" class="project-platform">Android Application</span><h4 id="project-ie-tamil">Indian Express Tamil</h4><span data-i18n="projects.category.media" class="project-type">Media &amp; Digital Platforms</span></div></div>
+              <p data-i18n="built.tamil.news.feeds.breaking.updates.bookmarks">Built Tamil news feeds, breaking updates, bookmarks and multimedia features. Worked on localized UI, REST APIs, push notifications and crash reporting.</p>
+              <div class="chips"><span class="chip">Kotlin</span><span class="chip">Retrofit</span><span class="chip" data-i18n="data.binding">Data Binding</span></div>
+              <div class="project-links"><a class="project-play" href="https://play.google.com/store/apps/details?id=com.ietamil.android" target="_blank" rel="noopener noreferrer" aria-labelledby="project-ie-tamil-play project-ie-tamil"><span data-i18n="projects.play.view" id="project-ie-tamil-play">View on Google Play</span> <span aria-hidden="true">↗</span></a></div>
+            </article>
+            <article class="project" data-category="media" aria-labelledby="project-financial-express">
+              <div class="app-project-header"><img class="app-icon" src="./assets/projects/financial-express/icon.webp" width="64" height="64" loading="lazy" decoding="async" alt=""><div><span data-i18n="projects.android.app" class="project-platform">Android Application</span><h4 id="project-financial-express">Financial Express-Market News</h4><span data-i18n="projects.category.media" class="project-type">Media &amp; Digital Platforms</span></div></div>
+              <p data-i18n="developed.business.news.features.for.browsing.articles">Developed business news features for browsing articles, bookmarking and notifications. Worked on API integration, playback, analytics and stability across Android devices.</p>
+              <div class="chips"><span class="chip">Kotlin</span><span class="chip">MVVM</span><span class="chip">Crashlytics</span></div>
+              <div class="project-links"><a class="project-play" href="https://play.google.com/store/apps/details?id=com.financialexpress.android" target="_blank" rel="noopener noreferrer" aria-labelledby="project-financial-express-play project-financial-express"><span data-i18n="projects.play.view" id="project-financial-express-play">View on Google Play</span> <span aria-hidden="true">↗</span></a><a href="https://www.financialexpress.com/" aria-label="Website for Financial Express" data-i18n-aria-label="website.for.financial.express"><span data-i18n="website">Website</span> <span aria-hidden="true">↗</span></a></div>
+            </article>
+            <article class="project" data-category="media" aria-labelledby="project-jansatta">
+              <div class="app-project-header"><img class="app-icon" src="./assets/projects/jansatta/icon.webp" width="64" height="64" loading="lazy" decoding="async" alt=""><div><span data-i18n="projects.android.app" class="project-platform">Android Application</span><h4 id="project-jansatta">Jansatta: Hindi News &amp; Live TV</h4><span data-i18n="projects.category.media" class="project-type">Media &amp; Digital Platforms</span></div></div>
+              <p class="project-period" data-end="2023-02" data-start="2021-12">Dec 2021 – Feb 2023</p>
+              <p data-i18n="developed.hindi.news.sections.article.views.bookmarks">Developed Hindi news sections, article views, bookmarks and offline access. Integrated multimedia, push notifications and analytics.</p>
+              <div class="chips"><span class="chip">Kotlin</span><span class="chip">Retrofit</span><span class="chip">Firebase</span></div>
+              <div class="project-links"><a class="project-play" href="https://play.google.com/store/apps/details?id=com.jansatta.android" target="_blank" rel="noopener noreferrer" aria-labelledby="project-jansatta-play project-jansatta"><span data-i18n="projects.play.view" id="project-jansatta-play">View on Google Play</span> <span aria-hidden="true">↗</span></a><a href="https://www.jansatta.com/" aria-label="Website for Jansatta" data-i18n-aria-label="website.for.jansatta"><span data-i18n="website">Website</span> <span aria-hidden="true">↗</span></a></div>
+            </article>
+            <article class="project" data-category="health" aria-labelledby="project-toolkits">
+              <div class="app-project-header"><span class="project-icon" aria-hidden="true"><i class="fa-solid fa-kit-medical"></i></span><div><span data-i18n="projects.android.app" class="project-platform">Android Application</span><h4 id="project-toolkits">Vishwaas &amp; ASHA Toolkits</h4><span data-i18n="projects.category.health" class="project-type">Healthcare &amp; Social Impact</span></div></div>
+              <p data-i18n="offline.first.android.tools.for.healthcare.field">Offline-first Android tools for healthcare field workers. Implemented workflows around local storage, dynamic forms and data sync in low-connectivity settings.</p>
+              <div class="chips"><span class="chip" data-i18n="offline.first">Offline-first</span><span class="chip" data-i18n="local.storage">Local storage</span><span class="chip" data-i18n="data.sync">Data sync</span></div>
+            </article>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -731,6 +827,11 @@
             </div>
           </article>
         </div>
+        <div class="education-card" id="education" aria-labelledby="education-title">
+          <span class="skill-icon" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></span>
+          <div><h3 data-i18n="projects.education.title" id="education-title">Education</h3><p data-i18n="projects.education.degree">B.Tech in Computer Science &amp; Engineering</p><p>Dr. A.P.J. Abdul Kalam Technical University, Lucknow</p></div>
+          <time datetime="2017"><bdi>2017</bdi></time>
+        </div>
       </div>
     </section>
 
@@ -804,7 +905,8 @@
 
       const projectFilters = document.querySelector('.project-filters');
       const filterButtons = [...projectFilters.querySelectorAll('button')];
-      const projectCards = document.querySelectorAll('#project-grid .project');
+      const projectCards = document.querySelectorAll('#projects .project');
+      const projectGroups = document.querySelectorAll('[data-project-group]');
       projectFilters.addEventListener('click', event => {
         const selected = event.target.closest('button[data-filter]');
         if (!selected) return;
@@ -812,6 +914,9 @@
         filterButtons.forEach(button => button.setAttribute('aria-pressed', String(button === selected)));
         projectCards.forEach(card => {
           card.hidden = category !== 'all' && card.dataset.category !== category;
+        });
+        projectGroups.forEach(group => {
+          group.hidden = !group.querySelector('.project:not([hidden])');
         });
       });
       projectFilters.hidden = false;
